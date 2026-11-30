@@ -4,8 +4,8 @@
     "en": "Khanison Trisat"
   },
   "title": {
-    "th": "AI / ML Engineer",
-    "en": "AI / ML Engineer"
+    "th": "AI Engineer / ML Engineer",
+    "en": "AI Engineer / ML Engineer"
   },
   "tagline": {
     "th": "ทำงานด้าน AI/ML เคยทำแชตบอต RAG บน LINE และเว็บ, ระบบตรวจจับการล้ม และโมเดลคัดเมล็ดพันธุ์ข้าว",
@@ -23,102 +23,101 @@
   "skills": [
     {
       "group": {
-        "th": "Machine Learning",
-        "en": "Machine Learning"
+        "th": "ภาษาโปรแกรม",
+        "en": "Programming Languages"
+      },
+      "items": [
+        "Python",
+        "SQL",
+        "JavaScript"
+      ]
+    },
+    {
+      "group": {
+        "th": "จัดการและวิเคราะห์ข้อมูล",
+        "en": "Data Processing & Analysis"
+      },
+      "items": [
+        "NumPy",
+        "Pandas",
+        "Data Preprocessing",
+        "Data Analysis"
+      ]
+    },
+    {
+      "group": {
+        "th": "Machine Learning & MLOps",
+        "en": "Machine Learning & MLOps"
+      },
+      "items": [
+        "scikit-learn",
+        "Time-Series Modeling",
+        "Transfer Learning",
+        "MLflow",
+        "Model Evaluation"
+      ]
+    },
+    {
+      "group": {
+        "th": "Deep Learning & Computer Vision",
+        "en": "Deep Learning & Computer Vision"
       },
       "items": [
         "PyTorch",
-        "TensorFlow",
-        "Keras",
-        "scikit-learn",
-        "Time-series modeling",
-        "Transfer learning",
-        "Pandas",
-        "NumPy",
-        "MLflow"
+        "TensorFlow/Keras",
+        "CNN",
+        "ResNet",
+        "EfficientNet",
+        "YOLOv8",
+        "MediaPipe",
+        "OpenCV",
+        "OCR"
       ]
     },
     {
       "group": {
-        "th": "LLM & NLP",
-        "en": "LLM & NLP"
+        "th": "NLP & Generative AI",
+        "en": "NLP & Generative AI"
       },
       "items": [
+        "NLP",
+        "LLMs",
         "RAG",
         "LangChain",
-        "Hugging Face Transformers",
-        "Vector search",
-        "PyThaiNLP",
+        "Hugging Face",
         "Gemini API",
-        "pgvector",
-        "E5 embeddings",
-        "WangchanBERTa"
+        "Embedding Models",
+        "WangchanBERTa",
+        "PyThaiNLP"
       ]
     },
     {
       "group": {
-        "th": "Computer Vision",
-        "en": "Computer Vision"
-      },
-      "items": [
-        "MediaPipe",
-        "Image preprocessing",
-        "OCR",
-        "YOLOv8",
-        "ResNet50",
-        "EfficientNet"
-      ]
-    },
-    {
-      "group": {
-        "th": "Backend & Data",
-        "en": "Backend & Data"
+        "th": "Backend & ฐานข้อมูล",
+        "en": "Backend & Database"
       },
       "items": [
         "FastAPI",
         "Flask",
-        "REST APIs",
+        "RESTful APIs",
         "PostgreSQL",
         "Supabase",
-        "Redis",
-        "MySQL",
-        "Neon Postgres",
-        "LINE Messaging API",
-        "LIFF"
+        "pgvector"
       ]
     },
     {
       "group": {
-        "th": "ภาษา & เว็บ",
-        "en": "Languages & Web"
-      },
-      "items": [
-        "Python",
-        "JavaScript",
-        "SQL",
-        "React",
-        "HTML",
-        "CSS"
-      ]
-    },
-    {
-      "group": {
-        "th": "DevOps & เครื่องมือ",
-        "en": "DevOps & Tools"
+        "th": "DevOps & Deploy",
+        "en": "DevOps, Deployment & Integration"
       },
       "items": [
         "Docker",
-        "GitHub Actions (CI/CD)",
-        "Vercel",
+        "Git",
+        "GitHub Actions",
         "Railway",
-        "Cloudflare",
-        "Render",
-        "Git & GitHub",
-        "Claude Code",
-        "Codex",
-        "Postman",
-        "VS Code",
-        "XAMPP"
+        "Vercel",
+        "LINE Messaging API",
+        "LINE LIFF"
       ]
     }
   ],
@@ -135,8 +134,8 @@
       "period": "Jun 2026 — Oct 2026",
       "points": [
         {
-          "th": "ช่วยนักศึกษาราว 56 คนในวิชาที่สอนสร้างโมเดล AI แล้วเอาไปใช้งานจริง",
-          "en": "Helped about 56 students in a course where they build AI models and use them in real applications."
+          "th": "ช่วยนักศึกษา 56 คนสร้างโมเดล AI ตั้งแต่พัฒนา แก้บั๊ก จนนำไปใช้งานจริง",
+          "en": "Supported 56 students in an applied AI course, guiding model development, debugging, and deployment of their projects."
         }
       ]
     }
@@ -175,6 +174,28 @@
     },
     {
       "name": {
+        "th": "แชตบอตเทศบาลตำบลศิลา",
+        "en": "Sila Municipality chatbot"
+      },
+      "description": {
+        "th": "ตอบคำถามประชาชนเรื่องเทศบาลศิลา เจ้าหน้าที่อัปโหลดเอกสาร PDF ระบบหลังบ้านจะแบ่งข้อความ ทำ embedding เก็บใน Supabase แล้วให้ Gemini ตอบจากเนื้อหาที่ค้นเจอ มีหน้า admin ดูสถิติ ระบบล็อกอิน และจำกัดจำนวนคำขอ",
+        "en": "Answers residents' questions about Sila Municipality. Staff upload PDFs, the backend splits and embeds them into Supabase, and Gemini answers from the passages it finds. There's also an admin page with usage stats, login and rate limiting."
+      },
+      "tech": [
+        "FastAPI",
+        "RAG",
+        "Gemini",
+        "Supabase",
+        "Vercel"
+      ],
+      "repo": [
+        "https://github.com/KNS47/BackEnd_ChatBot",
+        "ChatBotCola"
+      ],
+      "link": "https://front-end-chat-bot-sigma.vercel.app"
+    },
+    {
+      "name": {
         "th": "Sun Ha Eat: แชตบอต LINE และแผนที่ร้านอาหารรอบ มข.",
         "en": "Sun Ha Eat: LINE chatbot and KKU food map"
       },
@@ -191,23 +212,6 @@
       ],
       "repo": "sunhaeat-line-bot",
       "link": "https://line.me/R/ti/p/@182muaey"
-    },
-    {
-      "name": "FoodAroundTH",
-      "description": {
-        "th": "ค้นร้านอาหารทั่วประเทศไทยบนแผนที่ (Next.js + MapLibre, Hono บน Cloudflare Workers, Supabase/PostGIS) แชตภาษาไทย–อังกฤษด้วย Python: ค้นข้อมูลด้วย E5, ตัวจำแนกเจตนาที่ฝึกจาก 1,900 ตัวอย่าง, วิเคราะห์อารมณ์รีวิวด้วย WangchanBERTa และให้ Gemini เขียนคำตอบ",
-        "en": "Restaurant finder for all of Thailand on a map (Next.js + MapLibre, Hono on Cloudflare Workers, Supabase/PostGIS). Thai/English chat in Python: E5 retrieval, an intent classifier trained on 1,900 examples, WangchanBERTa review sentiment, and Gemini for replies."
-      },
-      "tech": [
-        "Next.js",
-        "Cloudflare Workers",
-        "PostGIS",
-        "E5",
-        "WangchanBERTa",
-        "Gemini"
-      ],
-      "repo": "",
-      "link": "https://foodaroundth-web.peejea78.workers.dev"
     },
     {
       "name": {
@@ -228,26 +232,21 @@
       "link": ""
     },
     {
-      "name": {
-        "th": "แชตบอตเทศบาลตำบลศิลา",
-        "en": "Sila Municipality chatbot"
-      },
+      "name": "FoodAroundTH",
       "description": {
-        "th": "ตอบคำถามประชาชนเรื่องเทศบาลศิลา เจ้าหน้าที่อัปโหลดเอกสาร PDF ระบบหลังบ้านจะแบ่งข้อความ ทำ embedding เก็บใน Supabase แล้วให้ Gemini ตอบจากเนื้อหาที่ค้นเจอ มีหน้า admin ดูสถิติ ระบบล็อกอิน และจำกัดจำนวนคำขอ",
-        "en": "Answers residents' questions about Sila Municipality. Staff upload PDFs, the backend splits and embeds them into Supabase, and Gemini answers from the passages it finds. There's also an admin page with usage stats, login and rate limiting."
+        "th": "ค้นร้านอาหารทั่วประเทศไทยบนแผนที่ (Next.js + MapLibre, Hono บน Cloudflare Workers, Supabase/PostGIS) แชตภาษาไทย–อังกฤษด้วย Python: ค้นข้อมูลด้วย E5, ตัวจำแนกเจตนาที่ฝึกจาก 1,900 ตัวอย่าง, วิเคราะห์อารมณ์รีวิวด้วย WangchanBERTa และให้ Gemini เขียนคำตอบ",
+        "en": "Restaurant finder for all of Thailand on a map (Next.js + MapLibre, Hono on Cloudflare Workers, Supabase/PostGIS). Thai/English chat in Python: E5 retrieval, an intent classifier trained on 1,900 examples, WangchanBERTa review sentiment, and Gemini for replies."
       },
       "tech": [
-        "FastAPI",
-        "RAG",
-        "Gemini",
-        "Supabase",
-        "Vercel"
+        "Next.js",
+        "Cloudflare Workers",
+        "PostGIS",
+        "E5",
+        "WangchanBERTa",
+        "Gemini"
       ],
-      "repo": [
-        "https://github.com/KNS47/BackEnd_ChatBot",
-        "ChatBotCola"
-      ],
-      "link": "https://front-end-chat-bot-sigma.vercel.app"
+      "repo": "",
+      "link": "https://foodaroundth-web.peejea78.workers.dev"
     }
   ],
   "github_showcase": [],

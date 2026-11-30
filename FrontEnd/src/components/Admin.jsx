@@ -107,6 +107,13 @@ export default function Admin() {
     else if (r.status === 409) setMsg('Someone saved changes elsewhere. Reload to get them (your unsaved edits will be lost).')
     else setMsg(`Not saved: ${j.detail || r.statusText}`)
   }
+  const reset = async () => {
+    if (!confirm('Replace everything saved here with BackEnd/data/profile.json from the repo?')) return
+    const r = await fetch('/api/admin/reset', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ version }) })
+    const j = await r.json().catch(() => ({}))
+    if (r.ok) load().then(() => setMsg('Loaded profile.json from the repo.'))
+    else setMsg(`Not loaded: ${j.detail || r.statusText}`)
+  }
   const logout = () => fetch('/api/auth/logout', { method: 'POST' }).then(() => location.reload())
 
   if (me === undefined) return <div className="boot"><span className="spinner" /></div>
@@ -121,6 +128,7 @@ export default function Admin() {
         <h1>Portfolio admin</h1>
         <span className="muted">@{me}</span>
         <a className="btn-ghost" href="/" target="_blank" rel="noreferrer">View site</a>
+        <button className="btn-ghost" onClick={reset}>Load profile.json</button>
         <button className="btn-ghost" onClick={logout}>Sign out</button>
       </header>
       <nav className="adm-tabs">{TABS.map((t) => <button key={t} className={t === tab ? 'active' : ''} onClick={() => setTab(t)}>{t}</button>)}</nav>

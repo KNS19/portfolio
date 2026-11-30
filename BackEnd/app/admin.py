@@ -62,6 +62,16 @@ def read(_: str = Depends(require_admin)):
     return {"doc": row[0], "version": row[1]}
 
 
+class ResetBody(BaseModel):
+    version: int
+
+
+@router.post("/api/admin/reset")
+def reset(body: ResetBody, login: str = Depends(require_admin)):
+    """Replace the saved profile with BackEnd/data/profile.json."""
+    return save(SaveBody(doc=profile._json_profile(), version=body.version), login)
+
+
 @router.put("/api/admin/profile")
 def save(body: SaveBody, login: str = Depends(require_admin)):
     store = _store()

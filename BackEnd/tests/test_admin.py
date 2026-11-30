@@ -69,3 +69,14 @@ def test_index_rebuilt_after_version_change(store, monkeypatch):
     monkeypatch.setattr(profile, "_checked_at", float("-inf"))
     second = main.get_deps()[1]
     assert second is not first and second.profile["title"] == "changed"
+
+
+def test_reset_loads_profile_json(admin, store):
+    store.write({**JSON_DOC, "title": "edited"}, 1, "kns19")
+    r = admin.post("/api/admin/reset", json={"version": 2})
+    assert r.status_code == 200 and r.json() == {"version": 3}
+    assert store.doc == JSON_DOC
+
+
+def test_reset_stale_version_409(admin, store):
+    assert admin.post("/api/admin/reset", json={"version": 9}).status_code == 409
