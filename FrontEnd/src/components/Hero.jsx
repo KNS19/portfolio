@@ -6,7 +6,7 @@ import { contactLinks, Svg } from './Sections.jsx'
 const NeuralScene = lazy(() => import('../three/NeuralScene.jsx'))
 
 export default function Hero({ profile, onOpenChat, onAsk }) {
-  const { t, pick } = useLang()
+  const { t, pick, lang } = useLang()
   const mobile = useMedia('(max-width: 720px)')
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const touch = useMedia('(hover: none)')
@@ -31,7 +31,7 @@ export default function Hero({ profile, onOpenChat, onAsk }) {
         <span className="badge"><span className="pulse" />{t('hero.badge')}</span>
         <h1>
           {/* each word stays whole: Thai has no spaces inside words, so the browser otherwise splits the surname */}
-          <span className="hero-name">{pick(profile.name).split(' ').map((w, i) => <span key={i} style={{ whiteSpace: 'nowrap' }}>{i > 0 && ' '}{w}</span>)}</span>
+          <span className="hero-name">{pick(profile.name).split(' ').map((w, i) => <span key={i} style={{ whiteSpace: 'nowrap' }}>{i > 0 && (lang === 'th' ? <br /> : ' ')}{w}</span>)}</span>
           <span className="hero-title gradient-text">{pick(profile.title)}</span>
         </h1>
         <p className="hero-tagline">{pick(profile.tagline)}</p>
