@@ -1,0 +1,277 @@
+{
+  "name": {
+    "th": "คณิศร ตรีศาสตร์",
+    "en": "Khanison Trisat"
+  },
+  "title": {
+    "th": "AI / ML Engineer",
+    "en": "AI / ML Engineer"
+  },
+  "tagline": {
+    "th": "ทำงานด้าน AI/ML เคยทำแชตบอต RAG บน LINE และเว็บ, ระบบตรวจจับการล้ม และโมเดลคัดเมล็ดพันธุ์ข้าว",
+    "en": "I work on AI and ML: RAG chatbots on LINE and the web, a fall-detection system, and a rice seed screening model."
+  },
+  "avatar": "",
+  "location": {
+    "th": "ประเทศไทย",
+    "en": "Thailand"
+  },
+  "about": {
+    "th": "เรียนจบสาขาปัญญาประดิษฐ์ วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น (2023–2026)\nงานที่ทำส่วนใหญ่ได้เอาไปใช้จริงนอกห้องเรียน มีแชตบอตที่ตอบคำถามเรื่องเทศบาลศิลาจากเอกสารของเทศบาลเอง เว็บค้นร้านอาหารทั่วประเทศ และโปรเจกต์จบที่ตรวจจับการล้ม ซึ่งเอาไปติดตั้งกับกล้อง 4 ตัวที่บ้านพักคนชรา\nปี 2026 เป็น TA วิชา Workshop III ช่วยนักศึกษาราว 56 คนสร้างโมเดล AI แล้วเอาไปใส่ในแอปที่ใช้งานได้",
+    "en": "I studied Artificial Intelligence at the College of Computing, Khon Kaen University (2023–2026).\nMost of what I've built ended up being used outside class: a chatbot that answers questions about Sila Municipality from the municipality's own documents, a restaurant finder that covers all of Thailand, and my senior project, a fall-detection system that ran on four cameras at an elderly care home.\nIn 2026 I was a TA for Workshop III, helping about 56 students build AI models and put them into working apps."
+  },
+  "skills": [
+    {
+      "group": {
+        "th": "Machine Learning",
+        "en": "Machine Learning"
+      },
+      "items": [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "scikit-learn",
+        "Time-series modeling",
+        "Transfer learning",
+        "Pandas",
+        "NumPy",
+        "MLflow"
+      ]
+    },
+    {
+      "group": {
+        "th": "LLM & NLP",
+        "en": "LLM & NLP"
+      },
+      "items": [
+        "RAG",
+        "LangChain",
+        "Hugging Face Transformers",
+        "Vector search",
+        "PyThaiNLP",
+        "Gemini API",
+        "pgvector",
+        "E5 embeddings",
+        "WangchanBERTa"
+      ]
+    },
+    {
+      "group": {
+        "th": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "items": [
+        "MediaPipe",
+        "Image preprocessing",
+        "OCR",
+        "YOLOv8",
+        "ResNet50",
+        "EfficientNet"
+      ]
+    },
+    {
+      "group": {
+        "th": "Backend & Data",
+        "en": "Backend & Data"
+      },
+      "items": [
+        "FastAPI",
+        "Flask",
+        "REST APIs",
+        "PostgreSQL",
+        "Supabase",
+        "Redis",
+        "MySQL",
+        "Neon Postgres",
+        "LINE Messaging API",
+        "LIFF"
+      ]
+    },
+    {
+      "group": {
+        "th": "ภาษา & เว็บ",
+        "en": "Languages & Web"
+      },
+      "items": [
+        "Python",
+        "JavaScript",
+        "SQL",
+        "React",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "group": {
+        "th": "DevOps & เครื่องมือ",
+        "en": "DevOps & Tools"
+      },
+      "items": [
+        "Docker",
+        "GitHub Actions (CI/CD)",
+        "Vercel",
+        "Railway",
+        "Cloudflare",
+        "Render",
+        "Git & GitHub",
+        "Claude Code",
+        "Codex",
+        "Postman",
+        "VS Code",
+        "XAMPP"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": {
+        "th": "ผู้ช่วยสอน (TA) วิชา Workshop III",
+        "en": "Teaching Assistant, Workshop III"
+      },
+      "company": {
+        "th": "วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น",
+        "en": "College of Computing, Khon Kaen University"
+      },
+      "period": "Jun 2026 — Oct 2026",
+      "points": [
+        {
+          "th": "ช่วยนักศึกษาราว 56 คนในวิชาที่สอนสร้างโมเดล AI แล้วเอาไปใช้งานจริง",
+          "en": "Helped about 56 students in a course where they build AI models and use them in real applications."
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": {
+        "th": "ปริญญาตรี สาขาปัญญาประดิษฐ์",
+        "en": "Bachelor's degree in Artificial Intelligence"
+      },
+      "school": {
+        "th": "วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น",
+        "en": "College of Computing, Khon Kaen University"
+      },
+      "period": "Jun 2023 — Nov 2026"
+    }
+  ],
+  "projects": [
+    {
+      "name": {
+        "th": "ระบบตรวจจับการล้มสำหรับบ้านพักคนชรา",
+        "en": "Fall detection for an elderly care home"
+      },
+      "description": {
+        "th": "โปรเจกต์จบ ใช้ MediaPipe จับท่าทางร่างกายจากวิดีโอ แล้วให้โมเดล time-series ตัดสินว่ามีคนล้มหรือไม่ (accuracy 97%, recall 0.98, F1 0.97) ทำเป็นแอปเดสก์ท็อปด้วย Python ติดตั้งกับกล้อง CCTV 4 ตัวที่บ้านพักคนชรา และแจ้งเตือนทางอีเมลและ LINE",
+        "en": "My senior project. MediaPipe extracts body pose and a time-series model decides whether someone has fallen (97% accuracy, 0.98 recall, 0.97 F1). It runs as a Python desktop app on four CCTV cameras at an elderly care home and sends email and LINE alerts."
+      },
+      "tech": [
+        "Python",
+        "MediaPipe",
+        "Time-series model",
+        "Desktop app"
+      ],
+      "repo": "",
+      "link": ""
+    },
+    {
+      "name": {
+        "th": "Sun Ha Eat: แชตบอต LINE และแผนที่ร้านอาหารรอบ มข.",
+        "en": "Sun Ha Eat: LINE chatbot and KKU food map"
+      },
+      "description": {
+        "th": "แชตบอต LINE แนะนำร้านอาหารรอบ มข. จากคำถามภาษาไทย ใช้ RAG (Gemini + Postgres/pgvector) ตอบเป็นการ์ดร้านพร้อมปุ่มนำทาง และมีหน้าเว็บ LIFF ที่แสดงแผนที่รอบ มข. ไฮไลท์ร้านที่บอทแนะนำ สร้างด้วย FastAPI และ deploy บน Railway",
+        "en": "A LINE chatbot that recommends restaurants around Khon Kaen University from Thai questions, using RAG (Gemini + Postgres/pgvector). It replies with shop cards and a navigate button, and a LIFF web app shows a KKU map that highlights the recommended shops. Built with FastAPI, deployed on Railway."
+      },
+      "tech": [
+        "FastAPI",
+        "Gemini",
+        "pgvector",
+        "LINE / LIFF",
+        "Railway"
+      ],
+      "repo": "sunhaeat-line-bot",
+      "link": "https://line.me/R/ti/p/@182muaey"
+    },
+    {
+      "name": "FoodAroundTH",
+      "description": {
+        "th": "ค้นร้านอาหารทั่วประเทศไทยบนแผนที่ (Next.js + MapLibre, Hono บน Cloudflare Workers, Supabase/PostGIS) แชตภาษาไทย–อังกฤษด้วย Python: ค้นข้อมูลด้วย E5, ตัวจำแนกเจตนาที่ฝึกจาก 1,900 ตัวอย่าง, วิเคราะห์อารมณ์รีวิวด้วย WangchanBERTa และให้ Gemini เขียนคำตอบ",
+        "en": "Restaurant finder for all of Thailand on a map (Next.js + MapLibre, Hono on Cloudflare Workers, Supabase/PostGIS). Thai/English chat in Python: E5 retrieval, an intent classifier trained on 1,900 examples, WangchanBERTa review sentiment, and Gemini for replies."
+      },
+      "tech": [
+        "Next.js",
+        "Cloudflare Workers",
+        "PostGIS",
+        "E5",
+        "WangchanBERTa",
+        "Gemini"
+      ],
+      "repo": "",
+      "link": "https://foodaroundth-web.peejea78.workers.dev"
+    },
+    {
+      "name": {
+        "th": "ระบบจำแนกพันธุ์และคุณภาพเมล็ดข้าวเปลือก",
+        "en": "Rice seed variety and quality screening"
+      },
+      "description": {
+        "th": "ชุดภาพ 1,044 รูป 2 สายพันธุ์ (ข้าวเหนียว กข6, ข้าวหอมมะลิ 105) แยกเมล็ดดีและเมล็ดเสีย ใช้ YOLOv8n หาเมล็ดแต่ละเม็ด แล้วเทียบ CNN, EfficientNet-B0 และ ResNet50 ซึ่ง ResNet50 ทำได้ดีที่สุด (แยกพันธุ์ 86.7%, แยกคุณภาพ 85.6%) งานกลุ่ม 11 คน",
+        "en": "1,044 images of two rice varieties (RD6 glutinous, Hom Mali 105), labelled good or defective seed. YOLOv8n finds each grain, then CNN, EfficientNet-B0 and ResNet50 were compared; ResNet50 did best (86.7% on variety, 85.6% on quality). Team of 11."
+      },
+      "tech": [
+        "YOLOv8n",
+        "ResNet50",
+        "EfficientNet-B0",
+        "TensorFlow/Keras"
+      ],
+      "repo": "",
+      "link": ""
+    },
+    {
+      "name": {
+        "th": "แชตบอตเทศบาลตำบลศิลา",
+        "en": "Sila Municipality chatbot"
+      },
+      "description": {
+        "th": "ตอบคำถามประชาชนเรื่องเทศบาลศิลา เจ้าหน้าที่อัปโหลดเอกสาร PDF ระบบหลังบ้านจะแบ่งข้อความ ทำ embedding เก็บใน Supabase แล้วให้ Gemini ตอบจากเนื้อหาที่ค้นเจอ มีหน้า admin ดูสถิติ ระบบล็อกอิน และจำกัดจำนวนคำขอ",
+        "en": "Answers residents' questions about Sila Municipality. Staff upload PDFs, the backend splits and embeds them into Supabase, and Gemini answers from the passages it finds. There's also an admin page with usage stats, login and rate limiting."
+      },
+      "tech": [
+        "FastAPI",
+        "RAG",
+        "Gemini",
+        "Supabase",
+        "Vercel"
+      ],
+      "repo": [
+        "https://github.com/KNS47/BackEnd_ChatBot",
+        "ChatBotCola"
+      ],
+      "link": "https://front-end-chat-bot-sigma.vercel.app"
+    },
+    {
+      "name": {
+        "th": "เกม 3D: My name is Brian",
+        "en": "My name is Brian (3D game)"
+      },
+      "description": {
+        "th": "เกมเอาชีวิตรอดแบบ 3D ทำด้วย Godot กับเพื่อนอีก 2 คนในวิชา Computer Game Development (CP410844) เรื่องของ Brian ที่ต้องหนีออกจากเมืองที่เต็มไปด้วยผู้ติดเชื้อ",
+        "en": "A 3D survival game built in Godot with two classmates for the Computer Game Development course (CP410844). Brian has to get out of a city overrun by infected people."
+      },
+      "tech": [
+        "Godot",
+        "GDScript",
+        "Team of 3"
+      ],
+      "repo": "ProjectGame3D",
+      "link": ""
+    }
+  ],
+  "github_showcase": [],
+  "contact": {
+    "email": "t.khanison04@gmail.com",
+    "phone": "084-742-3994",
+    "github": "KNS19",
+    "linkedin": ""
+  }
+}

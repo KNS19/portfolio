@@ -1,0 +1,80 @@
+{"text": "Introduce yourself please", "label": "about"}
+{"text": "What sort of role suits you?", "label": "about"}
+{"text": "Give me your elevator pitch", "label": "about"}
+{"text": "Are you willing to work remotely?", "label": "about"}
+{"text": "Why are you a good fit for an AI team?", "label": "about"}
+{"text": "ขอให้แนะนำตัวเองหน่อยครับ", "label": "about"}
+{"text": "คุณเหมาะกับงานแบบไหน", "label": "about"}
+{"text": "ทำงาน remote ได้ไหม", "label": "about"}
+{"text": "มีอะไรที่ทำได้ดีเป็นพิเศษ", "label": "about"}
+{"text": "สรุปตัวเองให้ HR ฟังหน่อย", "label": "about"}
+{"text": "Which Python libraries do you use for ML?", "label": "skills"}
+{"text": "Can you train deep learning models?", "label": "skills"}
+{"text": "Do you know PostgreSQL?", "label": "skills"}
+{"text": "Are you comfortable with Next.js?", "label": "skills"}
+{"text": "What cloud platforms have you deployed to?", "label": "skills"}
+{"text": "ใช้ scikit-learn เป็นไหม", "label": "skills"}
+{"text": "เทรนโมเดล deep learning เองได้ไหม", "label": "skills"}
+{"text": "รู้จัก pgvector ไหม", "label": "skills"}
+{"text": "ใช้ Vercel หรือ Railway เป็นไหม", "label": "skills"}
+{"text": "เก่งภาษาโปรแกรมอะไรที่สุด", "label": "skills"}
+{"text": "What did your teaching assistant job involve?", "label": "experience"}
+{"text": "Have you held any paid position?", "label": "experience"}
+{"text": "Tell me about the people you supported as a TA", "label": "experience"}
+{"text": "What was your most recent work?", "label": "experience"}
+{"text": "Have you led a class lab?", "label": "experience"}
+{"text": "ตอนเป็นผู้ช่วยสอนรับผิดชอบอะไร", "label": "experience"}
+{"text": "เคยมีงานประจำไหม", "label": "experience"}
+{"text": "งานที่ผ่านมามีอะไรบ้าง", "label": "experience"}
+{"text": "เคยดูแลแล็บให้นักศึกษาไหม", "label": "experience"}
+{"text": "ทำงานเป็น TA กี่เดือน", "label": "experience"}
+{"text": "Which school awarded your bachelor's degree?", "label": "education"}
+{"text": "What field is your degree in?", "label": "education"}
+{"text": "In what year did you finish university?", "label": "education"}
+{"text": "Did you go to KKU?", "label": "education"}
+{"text": "What's your academic background?", "label": "education"}
+{"text": "ได้ปริญญาจากที่ไหน", "label": "education"}
+{"text": "สาขาที่จบชื่ออะไร", "label": "education"}
+{"text": "เรียนจบเมื่อไหร่", "label": "education"}
+{"text": "เคยเรียนที่ มข. ไหม", "label": "education"}
+{"text": "จบการศึกษาระดับไหน", "label": "education"}
+{"text": "Walk me through the food chatbot on LINE", "label": "projects"}
+{"text": "What does your elderly care camera system do?", "label": "projects"}
+{"text": "Which projects use Gemini?", "label": "projects"}
+{"text": "What did you build for the municipality?", "label": "projects"}
+{"text": "How did you compare ResNet and EfficientNet?", "label": "projects"}
+{"text": "อธิบายแชตบอตร้านอาหารบน LINE หน่อย", "label": "projects"}
+{"text": "ระบบกล้องในบ้านพักคนชราทำอะไร", "label": "projects"}
+{"text": "โปรเจกต์ไหนใช้ Gemini บ้าง", "label": "projects"}
+{"text": "ทำอะไรให้เทศบาล", "label": "projects"}
+{"text": "เทียบ ResNet กับ EfficientNet ยังไง", "label": "projects"}
+{"text": "What's the best email to reach you at?", "label": "contact"}
+{"text": "Could I call you?", "label": "contact"}
+{"text": "How do I book a meeting with you?", "label": "contact"}
+{"text": "Can you share your GitHub link?", "label": "contact"}
+{"text": "Where should recruiters message you?", "label": "contact"}
+{"text": "อีเมลที่ติดต่อได้คืออะไร", "label": "contact"}
+{"text": "โทรไปได้ไหมครับ", "label": "contact"}
+{"text": "อยากนัดคุยต้องติดต่อทางไหน", "label": "contact"}
+{"text": "ขอลิงก์ GitHub หน่อย", "label": "contact"}
+{"text": "HR ติดต่อได้ช่องทางไหน", "label": "contact"}
+{"text": "Hiya", "label": "greeting"}
+{"text": "Many thanks", "label": "greeting"}
+{"text": "Good night", "label": "greeting"}
+{"text": "Hello again", "label": "greeting"}
+{"text": "Thanks, that helps", "label": "greeting"}
+{"text": "หวัดดีครับ", "label": "greeting"}
+{"text": "ขอบคุณมากครับ", "label": "greeting"}
+{"text": "ราตรีสวัสดิ์", "label": "greeting"}
+{"text": "สวัสดีอีกครั้ง", "label": "greeting"}
+{"text": "ขอบคุณ ช่วยได้เยอะเลย", "label": "greeting"}
+{"text": "How tall is Mount Everest?", "label": "off_topic"}
+{"text": "Write a love letter for me", "label": "off_topic"}
+{"text": "Which team will win the Premier League?", "label": "off_topic"}
+{"text": "Summarize the news today", "label": "off_topic"}
+{"text": "Give me a recipe for green curry", "label": "off_topic"}
+{"text": "ภูเขาเอเวอเรสต์สูงเท่าไหร่", "label": "off_topic"}
+{"text": "เขียนจดหมายรักให้หน่อย", "label": "off_topic"}
+{"text": "ทีมไหนจะได้แชมป์พรีเมียร์ลีก", "label": "off_topic"}
+{"text": "สรุปข่าววันนี้ให้หน่อย", "label": "off_topic"}
+{"text": "สูตรแกงเขียวหวาน", "label": "off_topic"}

@@ -1,0 +1,8 @@
+{
+  "buildCommand": "cd FrontEnd && npm ci && npm run build",
+  "outputDirectory": "FrontEnd/dist",
+  "functions": {
+    "api/index.py": { "includeFiles": "BackEnd/{app,data}/**", "maxDuration": 30 }
+  },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }]
+}

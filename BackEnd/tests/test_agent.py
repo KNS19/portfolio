@@ -1,0 +1,89 @@
+import asyncio
+
+from app import agent
+from app.prompts import build_system
+from tests.fakes import QUOTA, FakeIndex, FakeLLM, classifier
+
+
+def run(messages, lang="en", label="projects", score=0.95, llm=None, index=None):
+    llm, index = llm or FakeLLM(), index or FakeIndex()
+
+    async def go():
+        return [e async for e in agent.chat_events(messages, lang, llm, index, classifier(label, score))]
+    return asyncio.run(go()), llm, index
+
+
+def q(text):
+    return [{"role": "user", "content": text}]
+
+
+def test_greeting_needs_no_llm():
+    ev, llm, index = run(q("hi"), label="greeting")
+    assert [e["type"] for e in ev][-2:] == ["text", "done"]
+    assert llm.calls == [] and index.calls == []
+
+
+def test_greeting_reply_follows_site_language():
+    ev, llm, _ = run(q("สวัสดี"), lang="th", label="greeting")
+    assert llm.calls == [] and "คณิศร" in ev[-2]["text"]
+
+
+def test_off_topic_goes_to_llm_because_classifier_can_misfire():
+    _, llm, index = run(q("Give me your elevator pitch"), label="off_topic", score=0.97)
+    assert len(llm.calls) == 1 and index.calls[0][1] is None
+    assert "decline in one friendly line" in llm.calls[0][0]
+
+
+def test_low_confidence_greeting_still_goes_to_llm():
+    _, llm, index = run(q("hi, what do you do?"), label="greeting", score=0.4)
+    assert len(llm.calls) == 1 and index.calls[0][1] is None
+
+
+def test_section_question_searches_that_section_and_calls_llm_once():
+    ev, llm, index = run(q("How does fall detection work?"))
+    assert index.calls[0][1] == "projects"
+    assert len(llm.calls) == 1
+    system, prompt = llm.calls[0]
+    assert "MediaPipe pose" in prompt and "How does fall detection work?" in prompt
+    tools = [e for e in ev if e["type"] == "tool_start"]
+    assert [t["name"] for t in tools] == ["classify", "search"] and tools[0]["input"]["section"] == "projects"
+    assert ev[-2] == {"type": "text", "text": "Khanison built a fall-detection system."} and ev[-1]["type"] == "done"
+
+
+def test_classifier_down_searches_everything():
+    _, llm, index = run(q("tell me about you"), label=None, score=0.0)
+    assert index.calls[0][1] is None and len(llm.calls) == 1
+
+
+def test_follow_up_keeps_history_for_llm_and_search():
+    msgs = [{"role": "user", "content": "What projects do you have?"},
+            {"role": "assistant", "content": "Fall detection and Sun Ha Eat."},
+            {"role": "user", "content": "Tell me more about the second one"}]
+    _, llm, index = run(msgs)
+    assert "Fall detection and Sun Ha Eat." in llm.calls[0][1]
+    assert "What projects do you have?" in index.calls[0][0]
+
+
+def test_quota_exhausted_gives_busy_error_then_done():
+    ev, _, _ = run(q("skills?"), label="skills", llm=FakeLLM(error=QUOTA))
+    assert ev[-2]["type"] == "error" and "busy" in ev[-2]["message"] and ev[-1]["type"] == "done"
+
+
+def test_unexpected_llm_error_is_reported_not_raised():
+    ev, _, _ = run(q("skills?"), label="skills", llm=FakeLLM(error=RuntimeError("boom")))
+    assert ev[-2]["type"] == "error" and ev[-1]["type"] == "done"
+
+
+def test_empty_answer_is_an_error():
+    ev, _, _ = run(q("skills?"), label="skills", llm=FakeLLM(answer=""))
+    assert ev[-2]["type"] == "error"
+
+
+def test_system_prompt_rules():
+    s = build_system({"name": {"en": "Khanison Trisat", "th": "คณิศร ตรีศาสตร์"}, "title": {"en": "AI Engineer"}})
+    assert "language the visitor writes in" in s and "Only use facts" in s and "Khanison Trisat" in s
+
+
+def test_long_message_starting_with_hi_is_answered():
+    _, llm, _ = run(q("Hi there, could you tell me which projects used computer vision?"), label="greeting", score=0.95)
+    assert len(llm.calls) == 1
