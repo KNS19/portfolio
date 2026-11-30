@@ -63,3 +63,11 @@ def test_callback_admin_case_insensitive(client, monkeypatch):
 
 def test_me_401_without_cookie(client):
     assert client.get("/api/auth/me").status_code == 401
+
+
+def test_session_key_derived_from_client_secret(monkeypatch):
+    monkeypatch.setattr(settings, "session_secret", "")
+    tok = auth.sign("kns19", 100.0)
+    assert auth.verify(tok, 200.0) == "kns19"
+    monkeypatch.setattr(settings, "github_client_secret", "other")
+    assert auth.verify(tok, 200.0) is None

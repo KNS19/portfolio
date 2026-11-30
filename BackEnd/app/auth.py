@@ -18,10 +18,16 @@ router = APIRouter()
 _transport = None  # tests swap in an httpx.MockTransport
 
 
+def _key() -> bytes:
+    if settings.session_secret:
+        return settings.session_secret.encode()
+    if settings.github_client_secret:  # no SESSION_SECRET set: derive one from the OAuth secret
+        return hashlib.sha256(b"admin-session:" + settings.github_client_secret.encode()).digest()
+    raise HTTPException(503, "admin login is not configured")
+
+
 def _mac(msg: str) -> str:
-    if not settings.session_secret:
-        raise HTTPException(503, "admin login is not configured")
-    d = hmac.new(settings.session_secret.encode(), msg.encode(), hashlib.sha256).digest()
+    d = hmac.new(_key(), msg.encode(), hashlib.sha256).digest()
     return base64.urlsafe_b64encode(d).decode().rstrip("=")
 
 
