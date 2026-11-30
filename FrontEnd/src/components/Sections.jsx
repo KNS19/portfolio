@@ -135,7 +135,8 @@ export function Svg({ name }) {
 export function contactLinks(contact = {}) {
   const tel = (contact.phone || '').replace(/[^+\d]/g, '')
   return {
-    email: contact.email ? `mailto:${contact.email}` : '',
+    // mailto: does nothing on computers with no mail app set up, so open Gmail's compose page instead
+    email: contact.email ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contact.email)}` : '',
     phone: tel ? `tel:${tel}` : '',
     github: contact.github ? `https://github.com/${contact.github}` : '',
     linkedin: contact.linkedin ? (contact.linkedin.startsWith('http') ? contact.linkedin : `https://www.linkedin.com/in/${contact.linkedin}`) : '',
@@ -154,7 +155,7 @@ export function Contact({ profile }) {
         <h2>{t('contact.title')}</h2>
         <p className="muted">{t('contact.sub')}</p>
         <div className="contact-actions">
-          {l.email && <a className="btn-primary" href={l.email}><Svg name="mail" />{t('contact.email')}<span className="mono small">{c.email}</span></a>}
+          {l.email && <a className="btn-primary" href={l.email} target="_blank" rel="noopener noreferrer"><Svg name="mail" />{t('contact.email')}<span className="mono small">{c.email}</span></a>}
           {l.phone && <a className="btn-secondary" href={l.phone}><Svg name="phone" />{t('contact.call')}<span className="mono small">{c.phone}</span></a>}
           {l.github && <a className="btn-secondary" href={l.github} target="_blank" rel="noopener noreferrer"><Svg name="github" />GitHub</a>}
           {l.linkedin && <a className="btn-secondary" href={l.linkedin} target="_blank" rel="noopener noreferrer"><Svg name="linkedin" />LinkedIn</a>}
