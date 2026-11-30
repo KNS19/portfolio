@@ -248,23 +248,6 @@
         "ChatBotCola"
       ],
       "link": "https://front-end-chat-bot-sigma.vercel.app"
-    },
-    {
-      "name": {
-        "th": "เกม 3D: My name is Brian",
-        "en": "My name is Brian (3D game)"
-      },
-      "description": {
-        "th": "เกมเอาชีวิตรอดแบบ 3D ทำด้วย Godot กับเพื่อนอีก 2 คนในวิชา Computer Game Development (CP410844) เรื่องของ Brian ที่ต้องหนีออกจากเมืองที่เต็มไปด้วยผู้ติดเชื้อ",
-        "en": "A 3D survival game built in Godot with two classmates for the Computer Game Development course (CP410844). Brian has to get out of a city overrun by infected people."
-      },
-      "tech": [
-        "Godot",
-        "GDScript",
-        "Team of 3"
-      ],
-      "repo": "ProjectGame3D",
-      "link": ""
     }
   ],
   "github_showcase": [],
