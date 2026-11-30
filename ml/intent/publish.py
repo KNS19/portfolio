@@ -10,7 +10,7 @@ from huggingface_hub import HfApi, whoami
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 HERE = Path(__file__).parent
-MODEL_REPO = "portfolio-intent-xlmr"
+MODEL_REPO = "portfolio-intent"
 
 
 def main():

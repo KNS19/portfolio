@@ -1,4 +1,4 @@
-"""Intent classifier API for the portfolio chat: ONNX int8 xlm-roberta, no torch (fits 512 MB RAM)."""
+"""Intent classifier API for the portfolio chat: int8 ONNX (fine-tuned multilingual-e5-small), no torch, ~240 MB RAM."""
 import json
 import os
 from pathlib import Path

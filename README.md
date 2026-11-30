@@ -8,7 +8,7 @@ Personal portfolio site with an AI assistant that answers recruiters' questions 
 
 ## How the chat answers
 
-1. **Classify.** The question goes to `portfolio-intent-xlmr`, an `xlm-roberta-base` model I fine-tuned on hand-written Thai and English questions. It picks one of 8 topics: about, skills, experience, education, projects, contact, greeting, off_topic. Test accuracy 88.75% (80 held-out questions). Model: [huggingface.co/KhanisonKNS/portfolio-intent-xlmr](https://huggingface.co/KhanisonKNS/portfolio-intent-xlmr)
+1. **Classify.** The question goes to `portfolio-intent`, a `multilingual-e5-small` model I fine-tuned on hand-written Thai and English questions. It picks one of 8 topics: about, skills, experience, education, projects, contact, greeting, off_topic. Test accuracy 95% on 80 held-out questions (an earlier `xlm-roberta-base` version scored 88.75% and was too big for a free server). Model: [huggingface.co/KhanisonKNS/portfolio-intent](https://huggingface.co/KhanisonKNS/portfolio-intent)
 2. **Retrieve.** The profile (`BackEnd/data/profile.json`) is split into one chunk per project, skill group, job and degree, embedded with `gemini-embedding-001`. Only chunks from the predicted topic are ranked; if none match well, all chunks are ranked.
 3. **Answer.** One Gemini call writes the reply from the top 3 chunks plus the recent conversation. Short greetings are answered without calling the LLM.
 

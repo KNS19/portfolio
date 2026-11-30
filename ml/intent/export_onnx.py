@@ -19,11 +19,12 @@ SRC, OUT = HERE / "out" / "model", HERE / "out" / "onnx"
 
 
 def predict(session, tok, texts):
-    enc = tok.encode_batch(texts)
-    n = max(len(e.ids) for e in enc)
-    ids = np.array([e.ids + [tok.token_to_id("<pad>")] * (n - len(e.ids)) for e in enc], dtype=np.int64)
-    mask = np.array([[1] * len(e.ids) + [0] * (n - len(e.ids)) for e in enc], dtype=np.int64)
-    return session.run(None, {"input_ids": ids, "attention_mask": mask})[0].argmax(-1)
+    # one text per call, exactly as serve/app.py does (padded batches score lower with this export)
+    out = []
+    for t in texts:
+        ids = np.array([tok.encode(t).ids], dtype=np.int64)
+        out.append(int(session.run(None, {"input_ids": ids, "attention_mask": np.ones_like(ids)})[0].argmax()))
+    return out
 
 
 def main():
@@ -35,7 +36,7 @@ def main():
                       input_names=["input_ids", "attention_mask"], output_names=["logits"],
                       dynamic_axes={"input_ids": {0: "b", 1: "s"}, "attention_mask": {0: "b", 1: "s"}, "logits": {0: "b"}},
                       opset_version=17)
-    quantize_dynamic(fp32, OUT / "model.onnx", weight_type=QuantType.QInt8)
+    quantize_dynamic(fp32, OUT / "model.onnx", weight_type=QuantType.QInt8, per_channel=True)
     fp32.unlink()
     for f in ("tokenizer.json",):
         (OUT / f).write_bytes((SRC / f).read_bytes())

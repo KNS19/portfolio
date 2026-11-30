@@ -2,7 +2,7 @@
 __pycache__/
 node_modules/
 FrontEnd/dist/
-ml/intent/out/
+ml/intent/out*/
 .env
 .vercel
 .superpowers/

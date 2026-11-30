@@ -3,6 +3,7 @@
     python train.py            # trains, evaluates on data/test.jsonl, saves out/model + out/report.json
 """
 import json
+import os
 import random
 from pathlib import Path
 
@@ -14,9 +15,9 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_
 
 from check_data import LABELS, load
 
-BASE = "FacebookAI/xlm-roberta-base"
-OUT = Path(__file__).parent / "out"
-SEED, EPOCHS, LR, BATCH, MAX_LEN = 42, 20, 4e-5, 16, 64
+BASE = os.getenv("BASE_MODEL", "intfloat/multilingual-e5-small")
+OUT = Path(__file__).parent / os.getenv("OUT_DIR", "out")
+SEED, EPOCHS, LR, BATCH, MAX_LEN = 42, int(os.getenv("EPOCHS", 30)), float(os.getenv("LR", 1e-4)), 16, 64
 
 
 def batches(tok, rows, shuffle):
