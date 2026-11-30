@@ -26,11 +26,6 @@ class Settings:
     trust_proxy: bool = os.getenv("TRUST_PROXY", "0") == "1"
     rate_limit_per_hour: int = int(os.getenv("RATE_LIMIT_PER_HOUR", "20"))
     daily_chat_limit: int = int(os.getenv("DAILY_CHAT_LIMIT", "300"))
-    database_url: str = os.getenv("DATABASE_URL", "")
-    github_client_id: str = os.getenv("GITHUB_CLIENT_ID", "")
-    github_client_secret: str = os.getenv("GITHUB_CLIENT_SECRET", "")
-    session_secret: str = os.getenv("SESSION_SECRET", "")
-    admin_users: list[str] = field(default_factory=lambda: [u.lower() for u in _csv(os.getenv("ADMIN_USERS") or "KNS19,KNS47")])
     profile_path: Path = BASE_DIR / "data" / "profile.json"
     frontend_dist: Path = BASE_DIR.parent / "FrontEnd" / "dist"
 

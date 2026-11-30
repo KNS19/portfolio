@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import Admin from './components/Admin.jsx'
 import Chat from './components/Chat.jsx'
 import Hero from './components/Hero.jsx'
 import Projects from './components/Projects.jsx'
@@ -8,13 +7,8 @@ import { useFetchJson, useReveal } from './hooks.js'
 import { useLang } from './i18n.jsx'
 
 export default function App() {
-  return window.location.pathname.replace(/\/$/, '') === '/admin' ? <Admin /> : <Site />
-}
-
-function Site() {
   const { data: profile, error } = useFetchJson('/api/profile')
-  const { pick, lang, setLabels } = useLang()
-  useEffect(() => { setLabels(profile?.labels || {}) }, [profile, setLabels])
+  const { pick, lang } = useLang()
   const [chatOpen, setChatOpen] = useState(false)
   // wake the free-tier intent classifier early, so it is up before the first question
   useEffect(() => { fetch('/api/warm').catch(() => {}) }, [])

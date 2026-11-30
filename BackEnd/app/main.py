@@ -7,22 +7,15 @@ from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
 
-from . import admin, agent, auth, github, intent
+from . import agent, github, intent
 from .config import settings
 from .llm import Gemini
-from .profile import load_profile, set_store
+from .profile import load_profile
 from .retrieval import Index
 from .ratelimit import RateLimiter, client_ip
 
-if settings.database_url:
-    from .store import PgStore
-
-    set_store(PgStore(settings.database_url))
-
 app = FastAPI(title="Portfolio AI")
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins, allow_methods=["GET", "POST"], allow_headers=["content-type"])
-app.include_router(auth.router)
-app.include_router(admin.router)
 limiter = RateLimiter(settings.rate_limit_per_hour, settings.daily_chat_limit)
 _llm: Gemini | None = None
 _index: Index | None = None
@@ -40,9 +33,7 @@ def get_deps() -> tuple[Gemini, Index] | None:
         return None
     if _llm is None:
         _llm = Gemini(settings.gemini_api_keys, settings.gemini_models, settings.gemini_embed_model)
-    doc = load_profile()
-    if _index is None or _index.profile is not doc:  # the profile was edited: re-embed it
-        _index = Index(_llm.embed, doc)
+        _index = Index(_llm.embed, load_profile())
     return _llm, _index
 
 

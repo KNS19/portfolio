@@ -135,21 +135,16 @@ export function LangProvider({ children }) {
     }
   }, [])
 
-  // section titles edited on /admin (profile.labels) win over the built-in strings
-  const [labels, setLabels] = useState({})
-
   const value = useMemo(() => {
     const other = lang === 'th' ? 'en' : 'th'
-    // same fallback rule as the backend's pick()
-    const pick = (v) => (typeof v === 'string' ? v : (v?.[lang] || v?.[other] || ''))
     return {
       lang,
       setLang,
-      setLabels,
-      t: (key) => pick(labels[key]) || STRINGS[lang][key] || STRINGS[other][key] || key,
-      pick,
+      t: (key) => STRINGS[lang][key] ?? STRINGS[other][key] ?? key,
+      // same fallback rule as the backend's pick()
+      pick: (v) => (typeof v === 'string' ? v : (v?.[lang] || v?.[other] || '')),
     }
-  }, [lang, setLang, labels])
+  }, [lang, setLang])
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>
 }
