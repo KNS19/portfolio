@@ -54,3 +54,9 @@ def test_documents_embedded_once_per_language():
     assert len(doc_calls) == 1
     idx.search("c", None, "th")
     assert len([c for c in calls if not c[1]]) == 2
+
+
+def test_empty_fields_are_dropped():
+    prof = {"projects": [{"name": {"en": "Fall detection"}, "link": "", "repo": []}]}
+    [c] = chunks(prof, "en")
+    assert "link" not in c["text"] and "repo" not in c["text"]

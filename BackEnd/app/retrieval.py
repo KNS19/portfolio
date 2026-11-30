@@ -13,6 +13,8 @@ def chunks(profile: dict, lang: str) -> list[dict]:
         value = _resolve(profile.get(section), lang)
         items = value if isinstance(value, list) else [value]
         for item in items:
+            if isinstance(item, dict):  # empty fields ("link": "") make the LLM invent links
+                item = {k: v for k, v in item.items() if v not in ("", [], None)}
             if item:
                 text = item if isinstance(item, str) else json.dumps(item, ensure_ascii=False)
                 out.append({"section": section, "text": text})

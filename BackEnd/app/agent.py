@@ -45,7 +45,8 @@ async def chat_events(messages: list[dict], lang: str, llm, index, classify) -> 
     query = " ".join(prev + [question])
     yield {"type": "tool_start", "name": "search", "input": {"section": section or "all"}}
     try:
-        hits = await asyncio.to_thread(index.search, query, section, lang)
+        # a known section is small (<=6 chunks): send all of it so "list your projects" sees every project
+        hits = await asyncio.to_thread(index.search, query, section, lang, 6 if section else 4)
         yield {"type": "tool_end", "name": "search"}
         answer = await asyncio.to_thread(llm.generate, build_system(load_profile()),
                                          build_prompt(messages[:-1], hits, question, lang))

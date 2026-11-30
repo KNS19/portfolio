@@ -81,7 +81,7 @@ def test_empty_answer_is_an_error():
 
 def test_system_prompt_rules():
     s = build_system({"name": {"en": "Khanison Trisat", "th": "คณิศร ตรีศาสตร์"}, "title": {"en": "AI Engineer"}})
-    assert "language the visitor writes in" in s and "Only use facts" in s and "Khanison Trisat" in s
+    assert "language of the VISITOR QUESTION" in s and "Only use facts" in s and "Khanison Trisat" in s
 
 
 def test_long_message_starting_with_hi_is_answered():
