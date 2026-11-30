@@ -280,3 +280,24 @@ h3 { margin: 0 0 0.4rem; font-size: 1.15rem; letter-spacing: -0.01em; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* admin editor */
+.adm { max-width: 860px; margin: 0 auto; padding: 24px 16px 120px; }
+.adm-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.adm-head h1 { margin: 0; font-size: 1.4rem; flex: 1; }
+.adm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.adm-tabs button, .adm-card-bar button { background: transparent; color: inherit; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 6px 12px; cursor: pointer; text-transform: capitalize; }
+.adm-tabs button.active { background: var(--grad); color: #07070d; border-color: transparent; }
+.adm-card { padding: 16px; margin-bottom: 14px; display: grid; gap: 12px; }
+.adm-card-bar { display: flex; gap: 8px; align-items: center; }
+.adm-card-bar strong { flex: 1; }
+.adm-card-bar button:disabled { opacity: .35; cursor: default; }
+.adm-danger { border-color: #f87171 !important; color: #f87171 !important; }
+.adm-field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; font-size: .9rem; }
+.adm-field legend { margin-bottom: 6px; }
+.adm-field label { display: grid; grid-template-columns: 2.2em 1fr; gap: 8px; align-items: start; }
+.adm-field input, .adm-field textarea { width: 100%; box-sizing: border-box; background: rgba(0,0,0,.35); color: inherit; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 8px 10px; font: inherit; }
+.adm-field textarea { min-height: 90px; resize: vertical; }
+.adm-save { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(860px, calc(100% - 32px)); box-sizing: border-box; display: flex; gap: 12px; align-items: center; padding: 10px 14px; }
+.adm-save span { flex: 1; font-size: .9rem; }
+.adm-save button:disabled { opacity: .5; }
