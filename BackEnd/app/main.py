@@ -7,7 +7,7 @@ from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, model_validator
 
-from . import agent, github, intent
+from . import agent, auth, github, intent
 from .config import settings
 from .llm import Gemini
 from .profile import load_profile, set_store
@@ -21,6 +21,7 @@ if settings.database_url:
 
 app = FastAPI(title="Portfolio AI")
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins, allow_methods=["GET", "POST"], allow_headers=["content-type"])
+app.include_router(auth.router)
 limiter = RateLimiter(settings.rate_limit_per_hour, settings.daily_chat_limit)
 _llm: Gemini | None = None
 _index: Index | None = None
