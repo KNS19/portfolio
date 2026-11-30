@@ -81,9 +81,17 @@ def test_empty_answer_is_an_error():
 
 def test_system_prompt_rules():
     s = build_system({"name": {"en": "Khanison Trisat", "th": "คณิศร ตรีศาสตร์"}, "title": {"en": "AI Engineer"}})
-    assert "language of the VISITOR QUESTION" in s and "Only use facts" in s and "Khanison Trisat" in s
+    assert "Answer in" in s and "Only use facts" in s and "Khanison Trisat" in s
 
 
 def test_long_message_starting_with_hi_is_answered():
     _, llm, _ = run(q("Hi there, could you tell me which projects used computer vision?"), label="greeting", score=0.95)
     assert len(llm.calls) == 1
+
+
+def test_answer_language_follows_the_question():
+    from app.prompts import answer_language
+    assert answer_language("Tell me about Sun Ha Eat", "th") == "English"
+    assert answer_language("มีผลงานอะไรบ้าง", "en") == "Thai"
+    assert answer_language("ใช้ PyTorch เป็นไหม", "en") == "Thai"
+    assert answer_language("???", "th") == "Thai"

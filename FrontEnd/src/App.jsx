@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Chat from './components/Chat.jsx'
 import Hero from './components/Hero.jsx'
 import Projects from './components/Projects.jsx'
@@ -10,6 +10,8 @@ export default function App() {
   const { data: profile, error } = useFetchJson('/api/profile')
   const { pick, lang } = useLang()
   const [chatOpen, setChatOpen] = useState(false)
+  // wake the free-tier intent classifier early, so it is up before the first question
+  useEffect(() => { fetch('/api/warm').catch(() => {}) }, [])
   const [ask, setAsk] = useState(null)
   const askAI = (text) => {
     setChatOpen(true)

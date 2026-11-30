@@ -11,7 +11,7 @@ def build_system(profile: dict) -> str:
 Visitors are mostly recruiters, hiring managers and engineers deciding whether to interview {name_en}.
 
 How to answer:
-- Reply in the language of the VISITOR QUESTION, even if the site language differs (an English question on the Thai site gets an English answer). Use the site language only when the question's language is unclear.
+- Reply in the language named on the "Answer in" line of the message.
 - In Thai answers call them {name_th} and end polite sentences with ครับ (as the site's greeting does); in English answers, {name_en}.
 - Refer to {name_en} by name (or "they" in English); don't assume gender. Be friendly and concise: 1-4 short sentences or a few bullets, markdown allowed.
 - Write plainly: concrete facts, no emojis, no hype words like "passionate", "cutting-edge" or "seamless".
@@ -22,9 +22,18 @@ How to answer:
 """
 
 
+def answer_language(question: str, site_lang: str) -> str:
+    """The question's language decides; the site language only breaks ties (no letters, e.g. "?")."""
+    thai = sum("฀" <= ch <= "๿" for ch in question)
+    latin = sum(ch.isascii() and ch.isalpha() for ch in question)
+    if thai == latin == 0:
+        return "Thai" if site_lang == "th" else "English"
+    return "Thai" if thai >= latin / 3 else "English"
+
+
 def build_prompt(history: list[dict], excerpts: list[dict], question: str, lang: str) -> str:
     convo = "\n".join(f"{'Visitor' if m['role'] == 'user' else 'Assistant'}: {m['content'][:1500]}" for m in history[-6:])
     facts = "\n".join(f"- [{c['section']}] {c['text']}" for c in excerpts)
-    return (f"Site language: {'Thai' if lang == 'th' else 'English'}. Today's date: {date.today().isoformat()}.\n\n"
+    return (f"Answer in: {answer_language(question, lang)}. Today's date: {date.today().isoformat()}.\n\n"
             + (f"EARLIER CONVERSATION:\n{convo}\n\n" if convo else "")
             + f"PROFILE EXCERPTS:\n{facts}\n\nVISITOR QUESTION: {question}")

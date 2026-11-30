@@ -71,6 +71,13 @@ def get_profile():
     return load_profile()
 
 
+@app.get("/api/warm")
+async def warm():
+    """Called when the page opens: wakes the free-tier classifier before the first question."""
+    label, _ = await intent.classify("hello")
+    return {"classifier": label is not None}
+
+
 @app.get("/api/repos")
 async def get_repos():
     return await github.list_repos()

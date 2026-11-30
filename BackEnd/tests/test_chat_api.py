@@ -78,3 +78,9 @@ def test_chat_rejects_huge_total_payload(client):
         many += [("user", "q"), ("assistant", "a" * 9000)]
     many.append(("user", "q"))
     assert client.post("/api/chat", json={"messages": msgs(*many)}).status_code == 422
+
+
+def test_warm_reports_classifier_state(client, monkeypatch):
+    assert client.get("/api/warm").json() == {"classifier": True}
+    monkeypatch.setattr(main.intent, "classify", classifier(None, 0.0))
+    assert client.get("/api/warm").json() == {"classifier": False}
