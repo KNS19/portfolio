@@ -31,7 +31,7 @@ export default function Hero({ profile, onOpenChat, onAsk }) {
         <span className="badge"><span className="pulse" />{t('hero.badge')}</span>
         <h1>
           {/* each word stays whole: Thai has no spaces inside words, so the browser otherwise splits the surname */}
-          <span className="hero-name">{pick(profile.name).split(' ').map((w, i) => <span key={i} style={{ whiteSpace: 'nowrap', display: lang === 'th' ? 'block' : 'inline' }}>{i > 0 && lang !== 'th' && ' '}{w}</span>)}</span>
+          <span className="hero-name">{pick(profile.name).trim().split(/\s+/).map((w, i) => <span key={i} style={{ whiteSpace: 'nowrap', display: lang === 'th' ? 'block' : 'inline' }}>{i > 0 && lang !== 'th' && ' '}{w}</span>)}</span>
           <span className="hero-title gradient-text">{pick(profile.title)}</span>
         </h1>
         <p className="hero-tagline">{pick(profile.tagline)}</p>
