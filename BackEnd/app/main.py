@@ -10,9 +10,14 @@ from pydantic import BaseModel, Field, model_validator
 from . import agent, github, intent
 from .config import settings
 from .llm import Gemini
-from .profile import load_profile
+from .profile import load_profile, set_store
 from .retrieval import Index
 from .ratelimit import RateLimiter, client_ip
+
+if settings.database_url:
+    from .store import PgStore
+
+    set_store(PgStore(settings.database_url))
 
 app = FastAPI(title="Portfolio AI")
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins, allow_methods=["GET", "POST"], allow_headers=["content-type"])
