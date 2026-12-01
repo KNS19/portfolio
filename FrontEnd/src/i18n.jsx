@@ -2,6 +2,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 const STRINGS = {
   en: {
+    'chat.attach': 'Attach',
+    'chat.removeFile': 'Remove file',
+    'chat.fileTooLarge': 'Choose a file up to 4 MB.',
+    'chat.documentHint': 'Job requirements only. PDF, JPG, PNG · Up to 4 MB and 3 pages. Text is sent to Gemini for comparison. Remove confidential details before sending.',
     'nav.about': 'About',
     'nav.skills': 'Skills',
     'nav.projects': 'Projects',
@@ -54,6 +58,10 @@ const STRINGS = {
     'lang.switch': 'ภาษาไทย',
   },
   th: {
+    'chat.attach': 'แนบไฟล์',
+    'chat.removeFile': 'เอาไฟล์ออก',
+    'chat.fileTooLarge': 'เลือกไฟล์ขนาดไม่เกิน 4 MB ครับ',
+    'chat.documentHint': 'ส่งเฉพาะเกณฑ์งาน รองรับ PDF, JPG, PNG ไม่เกิน 4 MB และ 3 หน้า ข้อความที่อ่านได้จะส่งให้ Gemini ช่วยเปรียบเทียบ กรุณานำข้อมูลลับออกก่อนส่ง',
     'nav.about': 'เกี่ยวกับ',
     'nav.skills': 'ทักษะ',
     'nav.projects': 'ผลงาน',

@@ -31,3 +31,19 @@ export async function* streamChat(messages, lang, signal) {
     }
   }
 }
+
+export async function* streamDocument(file, lang, signal) {
+  const mime = file.type || ({ pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg' })[file.name.split('.').pop().toLowerCase()]
+  const res = await fetch(`/api/chat/document?lang=${encodeURIComponent(lang)}`, {
+    method: 'POST',
+    headers: { 'content-type': mime || 'application/octet-stream' },
+    body: file,
+    signal,
+  })
+  const body = await res.json()
+  if (!res.ok) yield { type: 'error', message: body.message }
+  else {
+    yield { type: 'text', text: body.text }
+    yield { type: 'done' }
+  }
+}

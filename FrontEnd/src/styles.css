@@ -301,3 +301,8 @@ h3 { margin: 0 0 0.4rem; font-size: 1.15rem; letter-spacing: -0.01em; }
 .adm-save { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(860px, calc(100% - 32px)); box-sizing: border-box; display: flex; gap: 12px; align-items: center; padding: 10px 14px; }
 .adm-save span { flex: 1; font-size: .9rem; }
 .adm-save button:disabled { opacity: .5; }
+
+.chat-attachment { display: flex; align-items: center; gap: .5rem; padding: .5rem 1rem; margin: 0; font-size: .85rem; }
+.chat-attachment span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.chat-attachment small { display: block; opacity: .8; }
+.chat-input textarea { min-width: 0; }

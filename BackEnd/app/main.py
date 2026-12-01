@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from . import admin, agent, auth, github, intent
 from .config import settings
+from .document_api import router as document_router
 from .llm import Gemini
 from .profile import load_profile, set_store
 from .retrieval import Index
@@ -23,6 +24,7 @@ app = FastAPI(title="Portfolio AI")
 app.add_middleware(CORSMiddleware, allow_origins=settings.allowed_origins, allow_methods=["GET", "POST"], allow_headers=["content-type"])
 app.include_router(auth.router)
 app.include_router(admin.router)
+app.include_router(document_router)
 limiter = RateLimiter(settings.rate_limit_per_hour, settings.daily_chat_limit)
 _llm: Gemini | None = None
 _index: Index | None = None

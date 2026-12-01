@@ -26,6 +26,9 @@ class Settings:
     trust_proxy: bool = os.getenv("TRUST_PROXY", "0") == "1"
     rate_limit_per_hour: int = int(os.getenv("RATE_LIMIT_PER_HOUR", "20"))
     daily_chat_limit: int = int(os.getenv("DAILY_CHAT_LIMIT", "300"))
+    document_uploads_enabled: bool = os.getenv("ENABLE_DOCUMENT_UPLOADS") == "1"
+    ocr_url: str = os.getenv("OCR_URL", "")
+    ocr_token: str = os.getenv("OCR_TOKEN", "")
     database_url: str = os.getenv("DATABASE_URL", "")
     github_client_id: str = os.getenv("GITHUB_CLIENT_ID", "")
     github_client_secret: str = os.getenv("GITHUB_CLIENT_SECRET", "")

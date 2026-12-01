@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Markdown from 'react-markdown'
-import { streamChat } from '../chatStream.js'
+import { streamChat, streamDocument } from '../chatStream.js'
 import { useLang } from '../i18n.jsx'
 
 const HISTORY = 20
+const DOCUMENT_UPLOADS = import.meta.env.VITE_ENABLE_DOCUMENT_UPLOADS === '1'
 // eslint-disable-next-line no-unused-vars
 const mdComponents = { a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" /> }
 // model output must not load arbitrary third-party URLs (README prompt-injection could exfiltrate the chat)
@@ -18,6 +19,9 @@ export default function Chat({ open, ask, onOpen, onClose }) {
   const { t, lang } = useLang()
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
+  const [file, setFile] = useState(null)
+  const [fileError, setFileError] = useState('')
+  const fileRef = useRef(null)
   const [busy, setBusy] = useState(false)
   const abortRef = useRef(null)
   const panelRef = useRef(null)
@@ -49,20 +53,25 @@ export default function Chat({ open, ask, onOpen, onClose }) {
       return copy
     })
 
-  async function send(text) {
+  async function send(text, attachment = null) {
     const q = text.trim()
-    if (!q || busy) return
+    if ((!q && !attachment) || busy) return
     setInput('')
-    const next = [...messages, { role: 'user', content: q }]
-    setMessages([...next, { role: 'assistant', content: '', tools: [] }])
+    setFile(null)
+    setFileError('')
+    const next = [...messages, { role: 'user', content: attachment ? attachment.name : q, document: Boolean(attachment) }]
+    setMessages([...next, { role: 'assistant', content: '', tools: [], document: Boolean(attachment) }])
     setBusy(true)
-    const history = next.filter((m) => m.content && !m.error).slice(-HISTORY)
+    const history = next.filter((m) => m.content && !m.error && !m.document).slice(-HISTORY)
     while (history.length && history[0].role !== 'user') history.shift()
     const ctrl = new AbortController()
     abortRef.current = ctrl
     let finished = false
     try {
-      for await (const ev of streamChat(history.map(({ role, content }) => ({ role, content })), lang, ctrl.signal)) {
+      const events = attachment
+        ? streamDocument(attachment, lang, ctrl.signal)
+        : streamChat(history.map(({ role, content }) => ({ role, content })), lang, ctrl.signal)
+      for await (const ev of events) {
         if (ev.type === 'done' || ev.type === 'error') finished = true
         if (ev.type === 'text') update((m) => ({ ...m, content: m.content + ev.text }))
         else if (ev.type === 'tool_start') update((m) => ({ ...m, tools: [...m.tools, { name: ev.name, input: ev.input, done: false }] }))
@@ -150,24 +159,50 @@ export default function Chat({ open, ask, onOpen, onClose }) {
               )
             })}
           </div>
+          {fileError && <p className="chat-attachment" role="alert">{fileError}</p>}
+          {file && (
+            <div className="chat-attachment">
+              <span>{file.name}<small>{t('chat.documentHint')}</small></span>
+              <button type="button" className="btn-ghost small" onClick={() => setFile(null)} aria-label={t('chat.removeFile')}>✕</button>
+            </div>
+          )}
           <form
             className="chat-input"
             onSubmit={(e) => {
               e.preventDefault()
-              send(input)
+              send(input, file)
             }}
           >
+            {DOCUMENT_UPLOADS && <>
+            <input
+              ref={fileRef}
+              type="file"
+              hidden
+              accept=".pdf,.jpg,.jpeg,.png"
+              onChange={(event) => {
+                const selected = event.target.files[0]
+                event.target.value = ''
+                if (!selected) return
+                setFile(selected.size <= 4_000_000 ? selected : null)
+                setFileError(selected.size <= 4_000_000 ? '' : t('chat.fileTooLarge'))
+              }}
+            />
+            <button type="button" className="btn-ghost small" disabled={busy} onClick={() => fileRef.current?.click()}>
+              {t('chat.attach')}
+            </button>
+            </>}
             <textarea
               ref={inputRef}
               rows={1}
               value={input}
+              disabled={Boolean(file)}
               maxLength={2000}
               placeholder={t('chat.placeholder')}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
                   e.preventDefault()
-                  send(input)
+                  send(input, file)
                 }
               }}
               aria-label={t('chat.placeholder')}
@@ -175,7 +210,7 @@ export default function Chat({ open, ask, onOpen, onClose }) {
             {busy ? (
               <button type="button" className="btn-primary small" onClick={() => abortRef.current?.abort()}>{t('chat.stop')}</button>
             ) : (
-              <button type="submit" className="btn-primary small" disabled={!input.trim()}>{t('chat.send')}</button>
+              <button type="submit" className="btn-primary small" disabled={!file && !input.trim()}>{t('chat.send')}</button>
             )}
           </form>
         </div>
