@@ -228,8 +228,8 @@
         "EfficientNet-B0",
         "TensorFlow/Keras"
       ],
-      "repo": "",
-      "link": ""
+      "repo": "rice-seed-screening",
+      "link": "https://rice-screening.vercel.app"
     },
     {
       "name": "FoodAroundTH",
