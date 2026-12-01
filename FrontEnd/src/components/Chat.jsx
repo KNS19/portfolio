@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Markdown from 'react-markdown'
+import Markdown, { defaultUrlTransform } from 'react-markdown'
 import { streamChat, streamDocument } from '../chatStream.js'
 import { useLang } from '../i18n.jsx'
 
@@ -7,9 +7,16 @@ const HISTORY = 20
 const CHAT_STORAGE_KEY = 'portfolio-chat-history-v1'
 const DOCUMENT_UPLOADS = import.meta.env.VITE_ENABLE_DOCUMENT_UPLOADS === '1'
 // eslint-disable-next-line no-unused-vars
-const mdComponents = { a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" /> }
+const mdComponents = { a: ({ node, ...props }) => (
+  <a {...props} target={props.href?.startsWith('tel:') ? undefined : '_blank'} rel="noopener noreferrer" />
+) }
 // model output must not load arbitrary third-party URLs (README prompt-injection could exfiltrate the chat)
 const mdBlocked = ['img']
+
+function chatUrlTransform(url, key, node) {
+  if (node.tagName === 'a' && key === 'href' && /^tel:\+?[0-9]{6,15}$/.test(url)) return url
+  return defaultUrlTransform(url)
+}
 
 function loadMessages() {
   try {
@@ -175,7 +182,7 @@ export default function Chat({ open, ask, onOpen, onClose }) {
                   )}
                   {(m.content || (streaming && !m.error)) && (
                     <div className="bubble">
-                      {m.role === 'assistant' ? <Markdown components={mdComponents} disallowedElements={mdBlocked}>{m.content}</Markdown> : m.content}
+                      {m.role === 'assistant' ? <Markdown components={mdComponents} disallowedElements={mdBlocked} urlTransform={chatUrlTransform}>{m.content}</Markdown> : m.content}
                       {streaming && <span className="caret" aria-hidden />}
                     </div>
                   )}

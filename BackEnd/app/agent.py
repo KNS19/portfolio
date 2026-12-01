@@ -3,6 +3,7 @@ import asyncio
 import logging
 import re
 from typing import AsyncIterator
+from urllib.parse import quote
 
 from .llm import QuotaExhausted
 from .profile import SECTIONS, load_profile, pick
@@ -20,17 +21,30 @@ BIO_QUESTION = re.compile(r"เล่าประวัติ|แนะนำต
 FIT_QUESTION = re.compile(r"เก่งพอ|เหมาะกับงาน|เหมาะกับตำแหน่ง|good enough|good fit|qualified for|fit for", re.IGNORECASE)
 FOLLOW_UP = re.compile(r"^(?:แล้ว|ส่วน|what about\b|how about\b|and\b)", re.IGNORECASE)
 PROJECT_LIST_QUESTION = re.compile(
-    r"(?:คุณ)?(?:มี|เคยทำ|ทำ)?(?:โปรเจ[กค]ต์?|โครงการ|ผลงาน)(?:อะไรบ้าง|อะไร|ไหนบ้าง|บ้าง)(?:ครับ|คะ|ค่ะ)?"
+    r"(?:คุณ)?(?:มี|เคยทำ|ทำ)?(?:โปรเจ[กค](?:ต์?)?|โครงการ|ผลงาน)(?:อะไรบ้าง|อะไร|ไหนบ้าง|บ้าง)(?:ครับ|คะ|ค่ะ)?"
     r"|(?:list (?:your |the )?projects|what projects (?:do you have|have you (?:built|done)))",
     re.IGNORECASE,
 )
 MARKDOWN_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^\s)]+)\)")
 NON_LANGUAGE_PROJECTS = re.compile(
-    r"(?:ผลงาน|โปรเจ[กค]ต์?|โครงการ|projects?).{0,50}(?:นอก(?:เหนือ)?จาก|ที่ไม่(?:ใช้|เกี่ยวกับ)|besides|other than|without)\s*(?:งานด้าน\s*)?(?:llms?|rag)\b"
-    r"|(?:นอก(?:เหนือ)?จาก|besides|other than)\s*(?:llms?|rag)\b.{0,50}(?:ผลงาน|โปรเจ[กค]ต์?|โครงการ|projects?)",
+    r"(?:ผลงาน|โปรเจ[กค](?:ต์?)?|โครงการ|projects?).{0,50}(?:นอก(?:เหนือ)?จาก|ที่ไม่(?:ใช้|เกี่ยวกับ)|besides|other than|without)\s*(?:งานด้าน\s*)?(?:llms?|rag)\b"
+    r"|(?:นอก(?:เหนือ)?จาก|besides|other than)\s*(?:llms?|rag)\b.{0,50}(?:ผลงาน|โปรเจ[กค](?:ต์?)?|โครงการ|projects?)",
     re.IGNORECASE,
 )
 LANGUAGE_MODEL_TAG = re.compile(r"\b(?:llms?|rag|gemini|chatbot)\b", re.IGNORECASE)
+LANGUAGE_PROJECT_QUESTION = re.compile(
+    r"(?:ผลงาน|โปรเจ[กค](?:ต์?)?|โครงการ|projects?)\s*(?:ที่)?\s*(?:เกี่ยวกับ|ใช้|using|with|related to)\s*(?:llms?|rag)(?![a-z])",
+    re.IGNORECASE,
+)
+OTHER_PROJECT_FOLLOW_UP = re.compile(
+    r"(?:แล้ว)?\s*(?:นอกจากนี้|มี(?:โปรเจ[กค](?:ต์?)?|ผลงาน)?อื่น(?:อีก)?)(?:ล่ะ|ละ|ไหม|มั้ย|บ้าง)?|(?:what|how) about (?:the )?other projects|what else",
+    re.IGNORECASE,
+)
+CONTACT_QUESTION = re.compile(
+    r"(?:ติดต่อ|ติดต้อ)(?:คุณคณิศร|คณิศร|ได้)?\s*(?:ยังไง|อย่างไร|ทางไหน|ช่องทางไหน)|ช่องทางติดต่อ|(?:ขอ|มี)\s*(?:อีเมล|อีเมล์|email|เบอร์(?:โทร)?)|เบอร์โทร(?:ศัพท์)?(?:อะไร|คืออะไร)|^how (?:can|do) i (?:contact|reach|get in touch)|^(?:what(?:'s| is) |can i have )?(?:your |their )?(?:email(?: address)?|phone(?: number)?)$",
+    re.IGNORECASE,
+)
+CONTACT_FOLLOW_UP = re.compile(r"(?:ขอ(?:หน่อย|ด้วย|ได้ไหม|ได้มั้ย)|ส่งให้หน่อย)(?:ครับ|คะ|ค่ะ)?|(?:can i have it|please share it|please|yes please)", re.IGNORECASE)
 URL = re.compile(r"https?://[^\s<>\"')\]，。]+")
 
 ERRORS = {
@@ -55,11 +69,38 @@ async def chat_events(messages: list[dict], lang: str, llm, index, classify) -> 
     profile = load_profile()
     reply_lang = "th" if answer_language(question, lang) == "Thai" else "en"
     direct_question = question.strip().rstrip("?？").strip()
-    non_language_projects = NON_LANGUAGE_PROJECTS.search(direct_question)
-    if PROJECT_LIST_QUESTION.fullmatch(direct_question) or non_language_projects:
+    prev = [m["content"] for m in messages[:-1] if m["role"] == "user"][-1:]
+    if CONTACT_QUESTION.search(direct_question) or (
+        prev and CONTACT_QUESTION.search(prev[0]) and CONTACT_FOLLOW_UP.fullmatch(direct_question)
+    ):
+        contact = profile.get("contact") or {}
+        email = contact.get("email")
+        phone = contact.get("phone") or ""
+        number = re.sub(r"[\s().-]", "", phone)
+        channels = []
+        if re.fullmatch(r"\+?[0-9]{6,15}", number):
+            label = "โทร" if reply_lang == "th" else "Phone"
+            channels.append(f"- **{label}** [{phone}](tel:{number})")
+        if email:
+            label = "อีเมล" if reply_lang == "th" else "Email"
+            compose = f"https://mail.google.com/mail/?view=cm&fs=1&to={quote(email, safe='')}"
+            channels.append(f"- **{label}** [{email}]({compose})")
+        if channels:
+            opening = "ติดต่อได้ตามช่องทางนี้ครับ" if reply_lang == "th" else "Here’s how to get in touch."
+            answer = opening + "\n\n" + "\n".join(channels)
+            yield {"type": "text", "text": answer}
+            yield {"type": "done"}
+            return
+
+    non_language_projects = NON_LANGUAGE_PROJECTS.search(direct_question) or (
+        prev and OTHER_PROJECT_FOLLOW_UP.fullmatch(direct_question) and LANGUAGE_PROJECT_QUESTION.search(prev[0])
+    )
+    language_projects = not non_language_projects and LANGUAGE_PROJECT_QUESTION.search(direct_question)
+    if PROJECT_LIST_QUESTION.fullmatch(direct_question) or non_language_projects or language_projects:
         projects = []
         for project in profile.get("projects") or []:
-            if non_language_projects and any(LANGUAGE_MODEL_TAG.search(tag) for tag in project.get("tech") or []):
+            uses_language_model = any(LANGUAGE_MODEL_TAG.search(tag) for tag in project.get("tech") or [])
+            if (non_language_projects and uses_language_model) or (language_projects and not uses_language_model):
                 continue
             name = pick(project.get("name"), reply_lang)
             link = project.get("link")
@@ -70,6 +111,9 @@ async def chat_events(messages: list[dict], lang: str, llm, index, classify) -> 
         if non_language_projects:
             opening = "ผลงานด้านอื่นที่ระบุไว้ในโปรไฟล์มีดังนี้ครับ" if reply_lang == "th" else "Here are the other projects listed in the portfolio."
             missing = "ยังไม่พบผลงานด้านอื่นในโปรไฟล์ครับ" if reply_lang == "th" else "The portfolio does not list other projects."
+        elif language_projects:
+            opening = "ผลงานที่ใช้โมเดลภาษามีดังนี้ครับ" if reply_lang == "th" else "These portfolio projects use language models."
+            missing = "ยังไม่พบผลงานที่ใช้โมเดลภาษาในโปรไฟล์ครับ" if reply_lang == "th" else "The portfolio does not list projects that use language models."
         yield {"type": "text", "text": opening + "\n\n" + "\n".join(projects) if projects else missing}
         yield {"type": "done"}
         return
@@ -86,7 +130,6 @@ async def chat_events(messages: list[dict], lang: str, llm, index, classify) -> 
 
     label, score = await classify(question)
     sure = label is not None and score >= CONFIDENT
-    prev = [m["content"] for m in messages[:-1] if m["role"] == "user"][-1:]
     bio = BIO_QUESTION.search(question)
     fit = FIT_QUESTION.search(question) or (
         prev and FOLLOW_UP.match(question.strip()) and FIT_QUESTION.search(prev[0])
@@ -94,8 +137,8 @@ async def chat_events(messages: list[dict], lang: str, llm, index, classify) -> 
     yield {"type": "tool_start", "name": "classify", "input": {"section": label if sure else ""}}
     yield {"type": "tool_end", "name": "classify"}
     # only greetings get a canned reply: off_topic misfires on real questions ("elevator pitch"), so Gemini decides
-    if sure and label == "greeting" and len(question) <= 40 and not (bio or fit):
-        yield {"type": "text", "text": _greeting(lang)}
+    if sure and label == "greeting" and len(question) <= 40 and not (bio or fit or prev):
+        yield {"type": "text", "text": _greeting(reply_lang)}
         yield {"type": "done"}
         return
 

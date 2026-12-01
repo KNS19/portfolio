@@ -173,3 +173,24 @@ def test_invented_project_links_block_entire_generated_answer():
     events, _, _ = run(q("เคยทำผลงานด้านอื่นไหม"), llm=llm)
     assert "ยังยืนยันข้อมูลนี้จากโปรไฟล์ไม่ได้" in events[-2]["text"]
     assert "Lane Detection" not in events[-2]["text"] and "github.com" not in events[-2]["text"]
+
+
+def test_reported_conversation_keeps_project_and_contact_context(monkeypatch):
+    profile = agent.load_profile()
+    monkeypatch.setattr(agent, "load_profile", lambda: {
+        **profile, "contact": {"email": "portfolio+jobs@example.com", "phone": "+1 (202) 555-0100"},
+    })
+    messages = []
+    questions = ("มีโปรเจคที่เกี่ยวกับLLM มั้ย", "แล้วนอกจากนี้ละ", "ฮืมม แล้วจะติดต้อยังไง", "ขอหน่อย")
+    for question in questions:
+        messages.append({"role": "user", "content": question})
+        events, llm, index = run(messages, label="greeting")
+        assert not llm.calls and not index.calls
+        messages.append({"role": "assistant", "content": events[-2]["text"]})
+
+    assert "Sun Ha Eat" in messages[1]["content"] and "FoodAroundTH" in messages[1]["content"]
+    assert "ข้าวเปลือก" in messages[3]["content"] and "ระบบตรวจจับการล้ม" in messages[3]["content"]
+    assert "Workshop III" not in messages[3]["content"]
+    for turn in (messages[5], messages[7]):
+        assert "[+1 (202) 555-0100](tel:+12025550100)" in turn["content"]
+        assert "https://mail.google.com/mail/?view=cm&fs=1&to=portfolio%2Bjobs%40example.com" in turn["content"]
