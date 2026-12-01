@@ -4,11 +4,23 @@ import { streamChat, streamDocument } from '../chatStream.js'
 import { useLang } from '../i18n.jsx'
 
 const HISTORY = 20
+const CHAT_STORAGE_KEY = 'portfolio-chat-history-v1'
 const DOCUMENT_UPLOADS = import.meta.env.VITE_ENABLE_DOCUMENT_UPLOADS === '1'
 // eslint-disable-next-line no-unused-vars
 const mdComponents = { a: ({ node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer" /> }
 // model output must not load arbitrary third-party URLs (README prompt-injection could exfiltrate the chat)
 const mdBlocked = ['img']
+
+function loadMessages() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(CHAT_STORAGE_KEY))
+    if (!Array.isArray(saved)) return []
+    return saved.filter((m) => (m?.role === 'user' || m?.role === 'assistant')
+      && typeof m.content === 'string' && m.content.trim()).slice(-HISTORY)
+  } catch {
+    return []
+  }
+}
 
 function toolLabel(t, tool) {
   const detail = tool.input?.section || tool.input?.repo
@@ -17,7 +29,7 @@ function toolLabel(t, tool) {
 
 export default function Chat({ open, ask, onOpen, onClose }) {
   const { t, lang } = useLang()
-  const [messages, setMessages] = useState([])
+  const [messages, setMessages] = useState(loadMessages)
   const [input, setInput] = useState('')
   const [file, setFile] = useState(null)
   const [fileError, setFileError] = useState('')
@@ -38,6 +50,18 @@ export default function Chat({ open, ask, onOpen, onClose }) {
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
+  }, [messages, open])
+
+  useEffect(() => {
+    const saved = messages
+      .filter((m) => m.content && !m.document && !m.pending && !m.error)
+      .slice(-HISTORY)
+      .map(({ role, content }) => ({ role, content }))
+    try {
+      sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(saved))
+    } catch {
+      // Keep the active conversation usable when browser storage is unavailable.
+    }
   }, [messages])
 
   // a question sent from outside the panel (clicking a node in the 3D scene)
@@ -60,9 +84,9 @@ export default function Chat({ open, ask, onOpen, onClose }) {
     setFile(null)
     setFileError('')
     const next = [...messages, { role: 'user', content: attachment ? attachment.name : q, document: Boolean(attachment) }]
-    setMessages([...next, { role: 'assistant', content: '', tools: [], document: Boolean(attachment) }])
+    setMessages([...next, { role: 'assistant', content: '', tools: [], document: Boolean(attachment), pending: true }])
     setBusy(true)
-    const history = next.filter((m) => m.content && !m.error && !m.document).slice(-HISTORY)
+    const history = next.filter((m) => m.content && !m.error && !m.document && !m.pending).slice(-HISTORY)
     while (history.length && history[0].role !== 'user') history.shift()
     const ctrl = new AbortController()
     abortRef.current = ctrl
@@ -81,6 +105,7 @@ export default function Chat({ open, ask, onOpen, onClose }) {
             return { ...m, tools: m.tools.map((x, j) => (j === i ? { ...x, done: true } : x)) }
           })
         else if (ev.type === 'error') update((m) => ({ ...m, error: ev.message || t('chat.error') }))
+        else if (ev.type === 'done') update((m) => ({ ...m, pending: false }))
       }
       // stream ended without done/error: the server broke mid-answer
       if (!finished) update((m) => ({ ...m, error: t('chat.error') }))

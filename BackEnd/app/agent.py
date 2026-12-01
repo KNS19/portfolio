@@ -19,6 +19,19 @@ UNIVERSITY_QUESTION = re.compile(
 BIO_QUESTION = re.compile(r"เล่าประวัติ|แนะนำตัว|ประวัติ(?:สั้น|ย่อ)|tell me about yourself|brief (?:bio|background)", re.IGNORECASE)
 FIT_QUESTION = re.compile(r"เก่งพอ|เหมาะกับงาน|เหมาะกับตำแหน่ง|good enough|good fit|qualified for|fit for", re.IGNORECASE)
 FOLLOW_UP = re.compile(r"^(?:แล้ว|ส่วน|what about\b|how about\b|and\b)", re.IGNORECASE)
+PROJECT_LIST_QUESTION = re.compile(
+    r"(?:คุณ)?(?:มี|เคยทำ|ทำ)?(?:โปรเจ[กค]ต์?|โครงการ|ผลงาน)(?:อะไรบ้าง|อะไร|ไหนบ้าง|บ้าง)(?:ครับ|คะ|ค่ะ)?"
+    r"|(?:list (?:your |the )?projects|what projects (?:do you have|have you (?:built|done)))",
+    re.IGNORECASE,
+)
+MARKDOWN_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^\s)]+)\)")
+NON_LANGUAGE_PROJECTS = re.compile(
+    r"(?:ผลงาน|โปรเจ[กค]ต์?|โครงการ|projects?).{0,50}(?:นอก(?:เหนือ)?จาก|ที่ไม่(?:ใช้|เกี่ยวกับ)|besides|other than|without)\s*(?:งานด้าน\s*)?(?:llms?|rag)\b"
+    r"|(?:นอก(?:เหนือ)?จาก|besides|other than)\s*(?:llms?|rag)\b.{0,50}(?:ผลงาน|โปรเจ[กค]ต์?|โครงการ|projects?)",
+    re.IGNORECASE,
+)
+LANGUAGE_MODEL_TAG = re.compile(r"\b(?:llms?|rag|gemini|chatbot)\b", re.IGNORECASE)
+URL = re.compile(r"https?://[^\s<>\"')\]，。]+")
 
 ERRORS = {
     "config": {"en": "AI is not configured yet.", "th": "ยังไม่ได้ตั้งค่า AI"},
@@ -41,7 +54,26 @@ async def chat_events(messages: list[dict], lang: str, llm, index, classify) -> 
     question = messages[-1]["content"]
     profile = load_profile()
     reply_lang = "th" if answer_language(question, lang) == "Thai" else "en"
-    if UNIVERSITY_QUESTION.fullmatch(question.strip().rstrip("?？").strip()):
+    direct_question = question.strip().rstrip("?？").strip()
+    non_language_projects = NON_LANGUAGE_PROJECTS.search(direct_question)
+    if PROJECT_LIST_QUESTION.fullmatch(direct_question) or non_language_projects:
+        projects = []
+        for project in profile.get("projects") or []:
+            if non_language_projects and any(LANGUAGE_MODEL_TAG.search(tag) for tag in project.get("tech") or []):
+                continue
+            name = pick(project.get("name"), reply_lang)
+            link = project.get("link")
+            if name:
+                projects.append(f"- [{name}]({link})" if link else f"- {name}")
+        opening = "ผลงานในโปรไฟล์มีดังนี้ครับ" if reply_lang == "th" else "Here are the projects in the portfolio."
+        missing = "ยังไม่มีรายการผลงานในโปรไฟล์ครับ" if reply_lang == "th" else "The portfolio has no project entries yet."
+        if non_language_projects:
+            opening = "ผลงานด้านอื่นที่ระบุไว้ในโปรไฟล์มีดังนี้ครับ" if reply_lang == "th" else "Here are the other projects listed in the portfolio."
+            missing = "ยังไม่พบผลงานด้านอื่นในโปรไฟล์ครับ" if reply_lang == "th" else "The portfolio does not list other projects."
+        yield {"type": "text", "text": opening + "\n\n" + "\n".join(projects) if projects else missing}
+        yield {"type": "done"}
+        return
+    if UNIVERSITY_QUESTION.fullmatch(direct_question):
         education = profile.get("education") or []
         if len(education) == 1:
             school = pick(education[0].get("school"), reply_lang)
@@ -86,6 +118,28 @@ async def chat_events(messages: list[dict], lang: str, llm, index, classify) -> 
         yield {"type": "tool_end", "name": "search"}
         answer = await asyncio.to_thread(llm.generate, build_system(profile),
                                          build_prompt(messages[:-1], hits, question, lang))
+        project_names = set()
+        project_links = {}
+        for project in profile.get("projects") or []:
+            names = {pick(project.get("name"), locale).casefold() for locale in ("th", "en")}
+            project_names.update(names)
+            if project.get("link"):
+                project_links.setdefault(project["link"], set()).update(names)
+
+        def check_project_link(match):
+            name, url = match[1].strip().casefold(), match[2]
+            if (name in project_names or url in project_links) and name not in project_links.get(url, ()):
+                return match[1]
+            return match[0]
+
+        if answer:
+            answer = MARKDOWN_LINK.sub(check_project_link, answer)
+            source_urls = {url.rstrip(".,;") for hit in hits for url in URL.findall(hit["text"])}
+            answer_urls = {url.rstrip(".,;") for url in URL.findall(answer)}
+            if answer_urls - source_urls:
+                answer = ("ยังยืนยันข้อมูลนี้จากโปรไฟล์ไม่ได้ครับ ลองถามถึงประเภทผลงานที่สนใจได้ครับ"
+                          if reply_lang == "th" else
+                          "I couldn't verify that from the portfolio. You can ask about a specific type of project.")
     except QuotaExhausted:
         answer, err = "", "busy"
     except Exception:

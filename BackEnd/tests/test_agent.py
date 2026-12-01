@@ -130,3 +130,46 @@ def test_suitability_follow_up_keeps_evidence_and_history():
     assert not index.calls
     prompt = llm.calls[0][1]
     assert "[skills]" in prompt and "[projects]" in prompt and "แล้วงาน NLP ล่ะ" in prompt
+
+
+def test_project_list_uses_only_saved_projects_in_order(monkeypatch):
+    monkeypatch.setattr(agent, "load_profile", lambda: {"projects": [
+        {"name": {"th": "ระบบตรวจจับการล้ม", "en": "Fall detection"}},
+        {"name": {"th": "บอตศิลา", "en": "Sila chatbot"}, "link": "https://example.com/sila"},
+    ]})
+    events, llm, index = run(q("มีโปรเจกต์อะไรบ้าง"))
+    assert not llm.calls and not index.calls
+    assert events[0]["text"].splitlines()[2:] == [
+        "- ระบบตรวจจับการล้ม", "- [บอตศิลา](https://example.com/sila)",
+    ]
+
+
+def test_generated_answer_removes_mismatched_project_links(monkeypatch):
+    monkeypatch.setattr(agent, "load_profile", lambda: {"projects": [
+        {"name": "Fall detection"},
+        {"name": "Sila chatbot", "link": "https://example.com/sila"},
+    ]})
+    llm = FakeLLM(answer="[Fall detection](https://example.com/sila), "
+                       "[Sila chatbot](https://example.com/wrong), [Sila chatbot](https://example.com/sila)")
+    class ProjectIndex(FakeIndex):
+        def search(self, query, section, lang, k=3):
+            return [{"section": "projects", "text": "Sila chatbot: https://example.com/sila"}]
+
+    events, _, _ = run(q("What did the projects accomplish?"), llm=llm, index=ProjectIndex())
+    assert events[-2]["text"] == "Fall detection, Sila chatbot, [Sila chatbot](https://example.com/sila)"
+
+
+def test_projects_besides_language_models_use_saved_entries():
+    events, llm, index = run(q("มีโปรเจกต์ในด้านอื่นนอกจาก LLM ไหม"))
+    answer = events[-2]["text"]
+    assert "ระบบตรวจจับการล้ม" in answer and "ข้าวเปลือก" in answer
+    assert "บอตเทศบาล" not in answer and "Sun Ha Eat" not in answer
+    assert not llm.calls and not index.calls
+
+
+def test_invented_project_links_block_entire_generated_answer():
+    llm = FakeLLM(answer="[Lane Detection System](https://github.com/KNS19/Lane-Detection-System)\n"
+                         "[ผู้ช่วยค้นหาวิธีทำอาหาร](https://github.com/KNS19/recipe-finder-from-ingredients)")
+    events, _, _ = run(q("เคยทำผลงานด้านอื่นไหม"), llm=llm)
+    assert "ยังยืนยันข้อมูลนี้จากโปรไฟล์ไม่ได้" in events[-2]["text"]
+    assert "Lane Detection" not in events[-2]["text"] and "github.com" not in events[-2]["text"]
