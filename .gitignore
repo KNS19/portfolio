@@ -5,8 +5,5 @@ FrontEnd/dist/
 ml/intent/out*/
 .env
 .vercel
-.superpowers/
-.claude/settings.local.json
-.claude/
 docs/
 github-profile/

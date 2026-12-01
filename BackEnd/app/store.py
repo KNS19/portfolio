@@ -16,7 +16,7 @@ class PgStore:
         self.url = url
 
     def _q(self, sql: str, args=()):
-        # shortcut: a new connection per call (a few per minute at most); pool it if traffic grows
+        # opens a connection per call (a few per minute at most); use a pool if traffic grows
         with connect(self.url, connect_timeout=5, autocommit=True) as c:
             c.execute(SCHEMA)
             return c.execute(sql, args).fetchone()

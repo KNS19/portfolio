@@ -1,7 +1,7 @@
 import time
 from collections import defaultdict, deque
 
-# shortcut: in-memory state, single process only; move to Redis if you run several instances.
+# Counts live in memory, so they reset on restart and are per process. Move to Redis for several instances.
 
 
 class RateLimiter:

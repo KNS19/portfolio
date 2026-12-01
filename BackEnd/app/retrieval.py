@@ -32,7 +32,7 @@ class Index:
         self._docs: dict[str, list[tuple[dict, list[float]]]] = {}
 
     def _for(self, lang: str):
-        if lang not in self._docs:  # shortcut: in-memory, rebuilt per process (fine for ~30 chunks)
+        if lang not in self._docs:  # kept in memory and rebuilt per process; fine for ~30 chunks
             cs = chunks(self.profile, lang)
             self._docs[lang] = list(zip(cs, self.embed([c["text"] for c in cs])))
         return self._docs[lang]
