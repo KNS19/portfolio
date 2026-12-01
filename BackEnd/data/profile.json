@@ -50,11 +50,10 @@
         "en": "Machine Learning & MLOps"
       },
       "items": [
-        "scikit-learn",
         "Time-Series Modeling",
+        "Scikit-learn",
         "Transfer Learning",
-        "MLflow",
-        "Model Evaluation"
+        "MLflow"
       ]
     },
     {
@@ -65,11 +64,9 @@
       "items": [
         "PyTorch",
         "TensorFlow/Keras",
-        "CNN",
-        "ResNet",
-        "EfficientNet",
-        "YOLOv8",
-        "MediaPipe",
+        "Object Detection",
+        "Image Classification",
+        "Pose Estimation",
         "OpenCV",
         "OCR"
       ]
@@ -80,21 +77,19 @@
         "en": "NLP & Generative AI"
       },
       "items": [
-        "NLP",
         "LLMs",
         "RAG",
         "LangChain",
         "Hugging Face",
         "Gemini API",
         "Embedding Models",
-        "WangchanBERTa",
-        "PyThaiNLP"
+        "Thai NLP (PyThaiNLP)"
       ]
     },
     {
       "group": {
         "th": "Backend & ฐานข้อมูล",
-        "en": "Backend & Database"
+        "en": "Backend & Databases"
       },
       "items": [
         "FastAPI",
@@ -108,16 +103,16 @@
     {
       "group": {
         "th": "DevOps & Deploy",
-        "en": "DevOps, Deployment & Integration"
+        "en": "DevOps & Deployment"
       },
       "items": [
         "Docker",
         "Git",
         "GitHub Actions",
-        "Railway",
         "Vercel",
-        "LINE Messaging API",
-        "LINE LIFF"
+        "Railway",
+        "Cloudflare",
+        "LINE Messaging API / LIFF"
       ]
     }
   ],
