@@ -46,14 +46,13 @@
     },
     {
       "group": {
-        "th": "Machine Learning & MLOps",
-        "en": "Machine Learning & MLOps"
+        "th": "Machine Learning",
+        "en": "Machine Learning"
       },
       "items": [
         "Time-Series Modeling",
         "Scikit-learn",
-        "Transfer Learning",
-        "MLflow"
+        "Transfer Learning"
       ]
     },
     {
@@ -155,8 +154,8 @@
         "en": "Fall detection for an elderly care home"
       },
       "description": {
-        "th": "ดูภาพจากกล้องวงจรปิด แล้วแจ้งเตือนเจ้าหน้าที่ทันทีเมื่อผู้สูงอายุล้ม ใช้ MediaPipe จับท่าทางร่างกาย และโมเดลอนุกรมเวลาตัดสินว่าล้มหรือไม่ (แม่นยำ 97%, recall 0.98) ติดตั้งเป็นโปรแกรมบนคอมพิวเตอร์ ใช้กับกล้อง 4 ตัวที่บ้านพักคนชรา และแจ้งเตือนทางอีเมลและ LINE",
-        "en": "Watches CCTV video and alerts staff as soon as an elderly resident falls. MediaPipe tracks body pose and a time-series model decides whether it is a fall (97% accuracy, 0.98 recall). Runs as a desktop app on 4 cameras at a care home and sends alerts by email and LINE."
+        "th": "ดูภาพจากกล้องวงจรปิด แล้วแจ้งเตือนเจ้าหน้าที่ทันทีเมื่อผู้สูงอายุล้ม ใช้ MediaPipe จับท่าทางร่างกาย และโมเดลอนุกรมเวลาตัดสินว่าล้มหรือไม่ เทรนจาก 7,178 วิดีโอ (Kaggle และ Le2i แบ่ง 70/15/15 ตามวิดีโอ) แม่นยำ 97% precision 98% recall 0.98 ทำคนเดียวทั้งโปรเจกต์ ติดตั้งเป็นโปรแกรมบนคอมพิวเตอร์ใช้กับกล้อง 4 ตัวที่บ้านพักคนชรา ทำงานที่ 14.5 FPS และแจ้งเตือนทางอีเมลและ LINE",
+        "en": "Watches CCTV video and alerts staff as soon as an elderly resident falls. MediaPipe tracks body pose and a time-series model decides whether it is a fall. Trained on 7,178 videos (Kaggle + Le2i, 70/15/15 split by video): 97% accuracy, 98% precision, 0.98 recall. Built solo; runs as a desktop app on 4 cameras at a care home at 14.5 FPS and sends alerts by email and LINE."
       },
       "tech": [
         "Python",
@@ -173,8 +172,8 @@
         "en": "Sila Municipality chatbot"
       },
       "description": {
-        "th": "ตอบคำถามประชาชนเรื่องเทศบาลตำบลศิลา จากเอกสารของเทศบาลเอง เจ้าหน้าที่อัปโหลด PDF ระบบอ่านเนื้อหา (มี OCR) เก็บใน Supabase แล้วให้ Gemini ตอบจากส่วนที่เกี่ยวข้อง มีหน้าแอดมินดูสถิติการใช้งาน ทดสอบกับผู้ใช้จริง 30–35 คน",
-        "en": "Answers residents' questions about Sila Municipality from the municipality's own documents. Staff upload PDFs; the system reads them (with OCR), stores them in Supabase, and Gemini answers from the matching passages. Has an admin page with usage stats. Tested with 30–35 real users."
+        "th": "ตอบคำถามประชาชนเรื่องเทศบาลตำบลศิลา จากเอกสารของเทศบาลเอง เจ้าหน้าที่อัปโหลด PDF ระบบอ่านเนื้อหา (มี OCR) เก็บใน Supabase แล้วให้ Gemini ตอบจากส่วนที่เกี่ยวข้อง มีหน้าแอดมินดูสถิติการใช้งาน ใช้เอกสาร 100 ฉบับ ทดสอบกับผู้ใช้จริง 30–35 คน และวัดเวลาตอบได้ประมาณ 1.7 วินาทีต่อครั้ง",
+        "en": "Answers residents' questions about Sila Municipality from the municipality's own documents. Staff upload PDFs; the system reads them (with OCR), stores them in Supabase, and Gemini answers from the matching passages. Has an admin page with usage stats. Used 100 documents, tested with 30–35 real users, and measured about 1.7 seconds per response."
       },
       "tech": [
         "FastAPI",
@@ -195,8 +194,8 @@
         "en": "Sun Ha Eat: LINE chatbot and KKU food map"
       },
       "description": {
-        "th": "แชตบอต LINE แนะนำร้านอาหารรอบ มข. พิมพ์ถามเป็นภาษาไทย ได้การ์ดร้านพร้อมปุ่มนำทาง และเปิดแผนที่ที่ไฮไลต์ร้านที่แนะนำได้ ใช้ RAG กับ Gemini และ Postgres/pgvector สร้างด้วย FastAPI บน Railway",
-        "en": "A LINE chatbot that suggests places to eat around Khon Kaen University. Ask in Thai, get shop cards with a navigation button, and open a map that highlights the suggested shops. Uses RAG with Gemini and Postgres/pgvector; FastAPI on Railway."
+        "th": "แชตบอต LINE แนะนำร้านอาหารรอบ มข. จากข้อมูล 107 ร้าน พิมพ์ถามเป็นภาษาไทย ได้การ์ดร้านพร้อมปุ่มนำทาง และเปิดแผนที่ที่ไฮไลต์ร้านที่แนะนำได้ ใช้ RAG กับ Gemini และ Postgres/pgvector สร้างด้วย FastAPI บน Railway",
+        "en": "A LINE chatbot that suggests places to eat around Khon Kaen University from a database of 107 shops. Ask in Thai, get shop cards with a navigation button, and open a map that highlights the suggested shops. Uses RAG with Gemini and Postgres/pgvector; FastAPI on Railway."
       },
       "tech": [
         "FastAPI",
@@ -214,8 +213,8 @@
         "en": "Rice seed screening web app"
       },
       "description": {
-        "th": "หาเมล็ดข้าวแต่ละเมล็ดจากรูป แล้วบอกว่าเป็นพันธุ์ไหน (กข6 หรือหอมมะลิ 105) และเมล็ดดีหรือเสีย ใช้ YOLOv8n หาเมล็ด และ MobileNetV3 จำแนก แม่นยำ 93.6% เรื่องพันธุ์ และ 88.6% เรื่องสภาพเมล็ด (ทดสอบกับภาพ 140 ภาพ) ใช้งานผ่านเว็บได้ทั้งรูป วิดีโอ และกล้องสด",
-        "en": "Finds each rice grain in a photo and tells its variety (RD6 or Hom Mali 105) and whether it is good or defective. YOLOv8n finds the grains and MobileNetV3 classifies them: 93.6% accuracy on variety and 88.6% on condition (140 test images). Works as a web app with photo, video and live camera input."
+        "th": "หาเมล็ดข้าวแต่ละเมล็ดจากรูป แล้วบอกว่าเป็นพันธุ์ไหน (กข6 หรือหอมมะลิ 105) และเมล็ดดีหรือเสีย ใช้ YOLOv8n หาเมล็ด และ MobileNetV3 จำแนก แม่นยำ 93.6% เรื่องพันธุ์ และ 88.6% เรื่องสภาพเมล็ด (ทดสอบกับภาพ 140 ภาพจากรอบถ่ายแยก) ใช้งานผ่านเว็บได้ทั้งรูป วิดีโอ และกล้องสด",
+        "en": "Finds each rice grain in a photo and tells its variety (RD6 or Hom Mali 105) and whether it is good or defective. YOLOv8n finds the grains and MobileNetV3 classifies them: 93.6% accuracy on variety and 88.6% on condition (140 held-out images from a separate photo session). Works as a web app with photo, video and live camera input."
       },
       "tech": [
         "YOLOv8n",
