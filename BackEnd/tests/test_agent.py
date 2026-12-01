@@ -95,3 +95,38 @@ def test_answer_language_follows_the_question():
     assert answer_language("มีผลงานอะไรบ้าง", "en") == "Thai"
     assert answer_language("ใช้ PyTorch เป็นไหม", "en") == "Thai"
     assert answer_language("???", "th") == "Thai"
+
+
+def test_university_answer_uses_profile_and_question_language(monkeypatch):
+    monkeypatch.setattr(agent, "load_profile", lambda: {
+        "education": [{"school": {"th": "วิทยาลัยตัวอย่าง มหาวิทยาลัยทดสอบ", "en": "Example College, Test University"}}],
+    })
+    for question, site_lang, expected in (
+        ("จบจากไหน", "en", "จบจากมหาวิทยาลัยทดสอบครับ"),
+        ("Where did you graduate from?", "th", "Graduated from Test University."),
+    ):
+        events, llm, index = run(q(question), lang=site_lang)
+        assert events == [{"type": "text", "text": expected}, {"type": "done"}]
+        assert not llm.calls and not index.calls
+
+
+def test_compound_education_question_uses_normal_answer_path():
+    _, llm, index = run(q("จบจากไหน แล้วจบสาขาอะไร"), label="education")
+    assert llm.calls and index.calls[0][1] == "education"
+
+
+def test_short_bio_has_education_and_project_evidence_even_if_misclassified():
+    _, llm, index = run(q("เล่าประวัติมาย่อๆ"), label="greeting")
+    assert not index.calls
+    assert "[education]" in llm.calls[0][1] and "[projects]" in llm.calls[0][1]
+
+
+def test_suitability_follow_up_keeps_evidence_and_history():
+    messages = q("คิดว่าเก่งพอมั้ย") + [
+        {"role": "assistant", "content": "หมายถึงงานแบบไหนครับ"},
+        {"role": "user", "content": "แล้วงาน NLP ล่ะ"},
+    ]
+    _, llm, index = run(messages, label="skills")
+    assert not index.calls
+    prompt = llm.calls[0][1]
+    assert "[skills]" in prompt and "[projects]" in prompt and "แล้วงาน NLP ล่ะ" in prompt

@@ -1,14 +1,24 @@
 """Chat pipeline: intent classifier -> retrieval within that section -> one Gemini call."""
 import asyncio
 import logging
+import re
 from typing import AsyncIterator
 
 from .llm import QuotaExhausted
 from .profile import SECTIONS, load_profile, pick
-from .prompts import build_prompt, build_system
+from .prompts import answer_language, build_prompt, build_system
+from .retrieval import chunks
 
 log = logging.getLogger(__name__)
 CONFIDENT = 0.6
+UNIVERSITY_QUESTION = re.compile(
+    r"(?:เรียน)?จบ(?:การศึกษา)?(?:มาจาก|จาก|ที่)?(?:ที่ไหน|ไหน|มหาวิทยาลัยอะไร)(?:ครับ|คะ|ค่ะ)?"
+    r"|where did (?:you|khanison|they) graduate from|what university did (?:you|khanison|they) attend",
+    re.IGNORECASE,
+)
+BIO_QUESTION = re.compile(r"เล่าประวัติ|แนะนำตัว|ประวัติ(?:สั้น|ย่อ)|tell me about yourself|brief (?:bio|background)", re.IGNORECASE)
+FIT_QUESTION = re.compile(r"เก่งพอ|เหมาะกับงาน|เหมาะกับตำแหน่ง|good enough|good fit|qualified for|fit for", re.IGNORECASE)
+FOLLOW_UP = re.compile(r"^(?:แล้ว|ส่วน|what about\b|how about\b|and\b)", re.IGNORECASE)
 
 ERRORS = {
     "config": {"en": "AI is not configured yet.", "th": "ยังไม่ได้ตั้งค่า AI"},
@@ -29,26 +39,52 @@ def _greeting(lang: str) -> str:
 
 async def chat_events(messages: list[dict], lang: str, llm, index, classify) -> AsyncIterator[dict]:
     question = messages[-1]["content"]
+    profile = load_profile()
+    reply_lang = "th" if answer_language(question, lang) == "Thai" else "en"
+    if UNIVERSITY_QUESTION.fullmatch(question.strip().rstrip("?？").strip()):
+        education = profile.get("education") or []
+        if len(education) == 1:
+            school = pick(education[0].get("school"), reply_lang)
+            university = re.search(r"มหาวิทยาลัย.+$", school) if reply_lang == "th" else re.search(r"[^,]*University$", school)
+            if university:
+                name = university.group().strip()
+                yield {"type": "text", "text": f"จบจาก{name}ครับ" if reply_lang == "th" else f"Graduated from {name}."}
+                yield {"type": "done"}
+                return
+
     label, score = await classify(question)
     sure = label is not None and score >= CONFIDENT
+    prev = [m["content"] for m in messages[:-1] if m["role"] == "user"][-1:]
+    bio = BIO_QUESTION.search(question)
+    fit = FIT_QUESTION.search(question) or (
+        prev and FOLLOW_UP.match(question.strip()) and FIT_QUESTION.search(prev[0])
+    )
     yield {"type": "tool_start", "name": "classify", "input": {"section": label if sure else ""}}
     yield {"type": "tool_end", "name": "classify"}
     # only greetings get a canned reply: off_topic misfires on real questions ("elevator pitch"), so Gemini decides
-    if sure and label == "greeting" and len(question) <= 40:  # "hi, what projects do you have?" still needs an answer
+    if sure and label == "greeting" and len(question) <= 40 and not (bio or fit):
         yield {"type": "text", "text": _greeting(lang)}
         yield {"type": "done"}
         return
 
     section = label if sure and label in SECTIONS else None
     # include the previous visitor turn so follow-ups ("the second one") still retrieve the right chunks
-    prev = [m["content"] for m in messages[:-1] if m["role"] == "user"][-1:]
     query = " ".join(prev + [question])
+    if bio:
+        section = None
+        coverage = {"about", "education", "experience", "projects"}
+    elif fit:
+        section = None
+        coverage = {"skills", "experience", "projects"}
+    else:
+        coverage = set()
     yield {"type": "tool_start", "name": "search", "input": {"section": section or "all"}}
     try:
         # a known section is small (<=6 chunks): send all of it so "list your projects" sees every project
-        hits = await asyncio.to_thread(index.search, query, section, lang, 6 if section else 4)
+        hits = ([item for item in chunks(profile, reply_lang) if item["section"] in coverage]
+                if coverage else await asyncio.to_thread(index.search, query, section, reply_lang, 6 if section else 4))
         yield {"type": "tool_end", "name": "search"}
-        answer = await asyncio.to_thread(llm.generate, build_system(load_profile()),
+        answer = await asyncio.to_thread(llm.generate, build_system(profile),
                                          build_prompt(messages[:-1], hits, question, lang))
     except QuotaExhausted:
         answer, err = "", "busy"
