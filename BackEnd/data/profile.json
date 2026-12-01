@@ -215,18 +215,18 @@
     },
     {
       "name": {
-        "th": "ระบบจำแนกพันธุ์และคุณภาพเมล็ดข้าวเปลือก",
-        "en": "Rice seed variety and quality screening"
+        "th": "เว็บตรวจพันธุ์และคุณภาพเมล็ดข้าวเปลือก",
+        "en": "Rice seed screening web app"
       },
       "description": {
-        "th": "ชุดภาพ 1,044 รูป 2 สายพันธุ์ (ข้าวเหนียว กข6, ข้าวหอมมะลิ 105) แยกเมล็ดดีและเมล็ดเสีย ใช้ YOLOv8n หาเมล็ดแต่ละเม็ด แล้วเทียบ CNN, EfficientNet-B0 และ ResNet50 ซึ่ง ResNet50 ทำได้ดีที่สุด (แยกพันธุ์ 86.7%, แยกคุณภาพ 85.6%) งานกลุ่ม 11 คน",
-        "en": "1,044 images of two rice varieties (RD6 glutinous, Hom Mali 105), labelled good or defective seed. YOLOv8n finds each grain, then CNN, EfficientNet-B0 and ResNet50 were compared; ResNet50 did best (86.7% on variety, 85.6% on quality). Team of 11."
+        "th": "หาเมล็ดข้าวแต่ละเมล็ดจากรูป แล้วบอกว่าเป็นพันธุ์ไหน (กข6 หรือหอมมะลิ 105) และเมล็ดดีหรือเสีย ใช้ YOLOv8n หาเมล็ด และ MobileNetV3 จำแนก แม่นยำ 93.6% เรื่องพันธุ์ และ 88.6% เรื่องสภาพเมล็ด (ทดสอบกับภาพ 140 ภาพ) ใช้งานผ่านเว็บได้ทั้งรูป วิดีโอ และกล้องสด",
+        "en": "Finds each rice grain in a photo and tells its variety (RD6 or Hom Mali 105) and whether it is good or defective. YOLOv8n finds the grains and MobileNetV3 classifies them: 93.6% accuracy on variety and 88.6% on condition (140 test images). Works as a web app with photo, video and live camera input."
       },
       "tech": [
         "YOLOv8n",
-        "ResNet50",
-        "EfficientNet-B0",
-        "TensorFlow/Keras"
+        "MobileNetV3",
+        "Flask",
+        "Vercel"
       ],
       "repo": "rice-seed-screening",
       "link": "https://rice-screening.vercel.app"
