@@ -160,8 +160,8 @@
         "en": "Fall detection for an elderly care home"
       },
       "description": {
-        "th": "โปรเจกต์จบ ใช้ MediaPipe จับท่าทางร่างกายจากวิดีโอ แล้วให้โมเดล time-series ตัดสินว่ามีคนล้มหรือไม่ (accuracy 97%, recall 0.98, F1 0.97) ทำเป็นแอปเดสก์ท็อปด้วย Python ติดตั้งกับกล้อง CCTV 4 ตัวที่บ้านพักคนชรา และแจ้งเตือนทางอีเมลและ LINE",
-        "en": "My senior project. MediaPipe extracts body pose and a time-series model decides whether someone has fallen (97% accuracy, 0.98 recall, 0.97 F1). It runs as a Python desktop app on four CCTV cameras at an elderly care home and sends email and LINE alerts."
+        "th": "ดูภาพจากกล้องวงจรปิด แล้วแจ้งเตือนเจ้าหน้าที่ทันทีเมื่อผู้สูงอายุล้ม ใช้ MediaPipe จับท่าทางร่างกาย และโมเดลอนุกรมเวลาตัดสินว่าล้มหรือไม่ (แม่นยำ 97%, recall 0.98) ติดตั้งเป็นโปรแกรมบนคอมพิวเตอร์ ใช้กับกล้อง 4 ตัวที่บ้านพักคนชรา และแจ้งเตือนทางอีเมลและ LINE",
+        "en": "Watches CCTV video and alerts staff as soon as an elderly resident falls. MediaPipe tracks body pose and a time-series model decides whether it is a fall (97% accuracy, 0.98 recall). Runs as a desktop app on 4 cameras at a care home and sends alerts by email and LINE."
       },
       "tech": [
         "Python",
@@ -178,8 +178,8 @@
         "en": "Sila Municipality chatbot"
       },
       "description": {
-        "th": "ตอบคำถามประชาชนเรื่องเทศบาลศิลา เจ้าหน้าที่อัปโหลดเอกสาร PDF ระบบหลังบ้านจะแบ่งข้อความ ทำ embedding เก็บใน Supabase แล้วให้ Gemini ตอบจากเนื้อหาที่ค้นเจอ มีหน้า admin ดูสถิติ ระบบล็อกอิน และจำกัดจำนวนคำขอ",
-        "en": "Answers residents' questions about Sila Municipality. Staff upload PDFs, the backend splits and embeds them into Supabase, and Gemini answers from the passages it finds. There's also an admin page with usage stats, login and rate limiting."
+        "th": "ตอบคำถามประชาชนเรื่องเทศบาลตำบลศิลา จากเอกสารของเทศบาลเอง เจ้าหน้าที่อัปโหลด PDF ระบบอ่านเนื้อหา (มี OCR) เก็บใน Supabase แล้วให้ Gemini ตอบจากส่วนที่เกี่ยวข้อง มีหน้าแอดมินดูสถิติการใช้งาน ทดสอบกับผู้ใช้จริง 30–35 คน",
+        "en": "Answers residents' questions about Sila Municipality from the municipality's own documents. Staff upload PDFs; the system reads them (with OCR), stores them in Supabase, and Gemini answers from the matching passages. Has an admin page with usage stats. Tested with 30–35 real users."
       },
       "tech": [
         "FastAPI",
@@ -200,8 +200,8 @@
         "en": "Sun Ha Eat: LINE chatbot and KKU food map"
       },
       "description": {
-        "th": "แชตบอต LINE แนะนำร้านอาหารรอบ มข. จากคำถามภาษาไทย ใช้ RAG (Gemini + Postgres/pgvector) ตอบเป็นการ์ดร้านพร้อมปุ่มนำทาง และมีหน้าเว็บ LIFF ที่แสดงแผนที่รอบ มข. ไฮไลท์ร้านที่บอทแนะนำ สร้างด้วย FastAPI และ deploy บน Railway",
-        "en": "A LINE chatbot that recommends restaurants around Khon Kaen University from Thai questions, using RAG (Gemini + Postgres/pgvector). It replies with shop cards and a navigate button, and a LIFF web app shows a KKU map that highlights the recommended shops. Built with FastAPI, deployed on Railway."
+        "th": "แชตบอต LINE แนะนำร้านอาหารรอบ มข. พิมพ์ถามเป็นภาษาไทย ได้การ์ดร้านพร้อมปุ่มนำทาง และเปิดแผนที่ที่ไฮไลต์ร้านที่แนะนำได้ ใช้ RAG กับ Gemini และ Postgres/pgvector สร้างด้วย FastAPI บน Railway",
+        "en": "A LINE chatbot that suggests places to eat around Khon Kaen University. Ask in Thai, get shop cards with a navigation button, and open a map that highlights the suggested shops. Uses RAG with Gemini and Postgres/pgvector; FastAPI on Railway."
       },
       "tech": [
         "FastAPI",
@@ -234,8 +234,8 @@
     {
       "name": "FoodAroundTH",
       "description": {
-        "th": "ค้นร้านอาหารทั่วประเทศไทยบนแผนที่ (Next.js + MapLibre, Hono บน Cloudflare Workers, Supabase/PostGIS) แชตภาษาไทย–อังกฤษด้วย Python: ค้นข้อมูลด้วย E5, ตัวจำแนกเจตนาที่ฝึกจาก 1,900 ตัวอย่าง, วิเคราะห์อารมณ์รีวิวด้วย WangchanBERTa และให้ Gemini เขียนคำตอบ",
-        "en": "Restaurant finder for all of Thailand on a map (Next.js + MapLibre, Hono on Cloudflare Workers, Supabase/PostGIS). Thai/English chat in Python: E5 retrieval, an intent classifier trained on 1,900 examples, WangchanBERTa review sentiment, and Gemini for replies."
+        "th": "แผนที่ร้านอาหารทั่วประเทศไทย พร้อมแชตไทย–อังกฤษที่ช่วยหาร้าน แชตเข้าใจว่าผู้ใช้ต้องการอะไร (ตัวจำแนกเจตนาที่ฝึกจาก 1,900 ตัวอย่าง) ค้นหาด้วย E5 วิเคราะห์อารมณ์รีวิวด้วย WangchanBERTa และตอบด้วย Gemini",
+        "en": "A map of restaurants across Thailand with a Thai/English chat that finds places for you. The chat works out what you want (an intent classifier trained on 1,900 examples), searches with E5, reads review sentiment with WangchanBERTa, and replies with Gemini."
       },
       "tech": [
         "Next.js",
