@@ -1,4 +1,5 @@
 import time
+from uuid import uuid4
 
 import pytest
 
@@ -24,6 +25,21 @@ def admin(client, store):
 
 def test_put_requires_login(client, store):
     assert client.put("/api/admin/profile", json={"doc": JSON_DOC, "version": 1}).status_code == 401
+
+
+def test_visit_routes_use_verified_owner_session(client, store, monkeypatch):
+    records = []
+    monkeypatch.setattr(store, "record_visitor", lambda browser_id, excluded: records.append((browser_id, excluded)), raising=False)
+    monkeypatch.setattr(store, "visitor_count", lambda: 7, raising=False)
+    browser_id = uuid4()
+    body = {"browser_id": str(browser_id)}
+    assert client.get("/api/admin/visits").status_code == 401
+    assert client.post("/api/visits", json={"browser_id": "invalid"}).status_code == 422
+    assert client.post("/api/visits", json=body).status_code == 204
+    client.cookies.set(auth.COOKIE, auth.sign("kns19", time.time()))
+    assert client.post("/api/visits", json=body).status_code == 204
+    assert records == [(browser_id, False), (browser_id, True)]
+    assert client.get("/api/admin/visits").json() == {"total": 7}
 
 
 def test_get_returns_doc_and_version(admin):

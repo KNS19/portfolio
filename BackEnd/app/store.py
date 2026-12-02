@@ -6,6 +6,9 @@ SCHEMA = """create table if not exists profile(
   id int primary key default 1, doc jsonb not null, version int not null,
   updated_at timestamptz not null default now(), updated_by text)"""
 
+VISITOR_SCHEMA = """create table if not exists portfolio_visitors(
+  browser_id uuid primary key, excluded boolean not null default false)"""
+
 
 class VersionConflict(Exception):
     """The doc was saved by someone else since the caller read it."""
@@ -23,6 +26,21 @@ class PgStore:
 
     def seed(self, doc: dict) -> None:
         self._q("insert into profile(id, doc, version) values (1, %s, 1) on conflict do nothing returning 1", (Jsonb(doc),))
+
+    def record_visitor(self, browser_id, excluded: bool) -> None:
+        with connect(self.url, connect_timeout=5) as conn:
+            conn.execute(VISITOR_SCHEMA)
+            conn.execute(
+                "insert into portfolio_visitors(browser_id, excluded) values (%s, %s) "
+                "on conflict (browser_id) do update set excluded = true "
+                "where excluded.excluded and not portfolio_visitors.excluded",
+                (browser_id, excluded),
+            )
+
+    def visitor_count(self) -> int:
+        with connect(self.url, connect_timeout=5) as conn:
+            conn.execute(VISITOR_SCHEMA)
+            return conn.execute("select count(*) from portfolio_visitors where not excluded").fetchone()[0]
 
     def version(self) -> int | None:
         row = self._q("select version from profile where id = 1")

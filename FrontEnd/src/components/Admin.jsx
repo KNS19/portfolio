@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { recordVisit } from '../visits.js'
 
 // field kinds: tt = Thai + English text, str = one text, csv = comma list, lines = one bilingual entry per line
 const CARD = {
@@ -82,6 +83,7 @@ export default function Admin() {
   const [tab, setTab] = useState('general')
   const [msg, setMsg] = useState('')
   const [dirty, setDirty] = useState(false)
+  const [visitorCount, setVisitorCount] = useState(undefined)
 
   const load = () => fetch('/api/admin/profile').then(async (r) => {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText)
@@ -92,6 +94,14 @@ export default function Admin() {
   useEffect(() => {
     fetch('/api/auth/me').then((r) => (r.ok ? r.json() : null)).then((j) => { setMe(j?.login || null); if (j) load() })
   }, [])
+  useEffect(() => {
+    if (!me) return
+    recordVisit({ owner: true })
+      .then(() => fetch('/api/admin/visits', { cache: 'no-store' }))
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => setVisitorCount(data?.total ?? null))
+      .catch(() => setVisitorCount(null))
+  }, [me])
   useEffect(() => {
     const warn = (e) => { if (dirty) e.preventDefault() }
     window.addEventListener('beforeunload', warn)
@@ -131,6 +141,9 @@ export default function Admin() {
         <button className="btn-ghost" onClick={reset}>Load profile.json</button>
         <button className="btn-ghost" onClick={logout}>Sign out</button>
       </header>
+      <p className="glass adm-card">
+        Unique visitor browsers <strong>{visitorCount?.toLocaleString() ?? (visitorCount === null ? 'Unavailable' : 'Loading…')}</strong>
+      </p>
       <nav className="adm-tabs">{TABS.map((t) => <button key={t} className={t === tab ? 'active' : ''} onClick={() => setTab(t)}>{t}</button>)}</nav>
       {!doc ? <p>{msg || 'Loading…'}</p> : (
         <section className="adm-body">

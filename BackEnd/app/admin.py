@@ -1,11 +1,13 @@
 """Admin API: read and save the whole profile document."""
 import json
+import time
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import UUID4
 from pydantic import BaseModel
 
 from . import profile
-from .auth import require_admin
+from .auth import COOKIE, require_admin, verify
 from .store import VersionConflict
 
 REQUIRED = ("name", "title", "about", "skills", "experience", "education", "projects", "contact")
@@ -18,6 +20,10 @@ router = APIRouter()
 class SaveBody(BaseModel):
     doc: dict
     version: int
+
+
+class VisitBody(BaseModel):
+    browser_id: UUID4
 
 
 def _strings(node):
@@ -51,6 +57,17 @@ def _store():
     if s is None:
         raise HTTPException(503, "no database configured")
     return s
+
+
+@router.post("/api/visits", status_code=204)
+def record_visit(body: VisitBody, request: Request):
+    is_owner = bool(verify(request.cookies.get(COOKIE, ""), time.time()))
+    _store().record_visitor(body.browser_id, is_owner)
+
+
+@router.get("/api/admin/visits")
+def visits(_: str = Depends(require_admin)):
+    return {"total": _store().visitor_count()}
 
 
 @router.get("/api/admin/profile")
