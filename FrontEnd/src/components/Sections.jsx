@@ -68,6 +68,14 @@ export function About({ profile }) {
   )
 }
 
+const SKILL_LOGOS = new Map([
+  ['Python', 'python'], ['JavaScript', 'javascript'], ['PyTorch', 'pytorch'],
+  ['TensorFlow/Keras', 'tensorflow'], ['Scikit-learn', 'scikitlearn'],
+  ['NumPy', 'numpy'], ['Pandas', 'pandas'], ['FastAPI', 'fastapi'],
+  ['PostgreSQL', 'postgresql'], ['Supabase', 'supabase'], ['Docker', 'docker'],
+  ['Git', 'git'], ['GitHub Actions', 'githubactions'], ['Cloudflare', 'cloudflare'],
+])
+
 export function Skills({ profile }) {
   const { t, pick } = useLang()
   return (
@@ -75,10 +83,18 @@ export function Skills({ profile }) {
       <SectionHead index={2} title={t('skills.title')} />
       <div className="skills-grid">
         {(profile.skills || []).map((g, i) => (
-          <div key={i} className="glass skill-card reveal" style={{ '--d': `${i * 80}ms` }}>
+          <div key={i} className={`glass skill-card reveal${g.items.length > 8 ? ' skill-card-wide' : ''}${g.group?.en === 'Soft Skills' ? ' skill-card-soft' : ''}`} style={{ '--d': `${i * 80}ms` }}>
             <h3>{pick(g.group)}</h3>
-            <ul className="chips">
-              {g.items.map((s, j) => <li key={j}>{pick(s)}</li>)}
+            <ul className="chips skill-chips">
+              {g.items.map((s, j) => {
+                const logo = SKILL_LOGOS.get(typeof s === 'string' ? s : s.en)
+                return (
+                  <li key={j} className={logo ? 'skill-with-logo' : undefined}>
+                    {logo && <img src={`/skills/${logo}.svg`} alt="" width="25" height="25" loading="lazy" />}
+                    {pick(s)}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         ))}
