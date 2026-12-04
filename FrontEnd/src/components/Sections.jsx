@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLang } from '../i18n.jsx'
+import { isSoftSkills, localizedSkill } from '../skills.js'
 
 const NAV = ['about', 'skills', 'projects', 'experience', 'contact']
 
@@ -100,11 +101,12 @@ export function Skills({ profile }) {
         {(profile.skills || []).map((g, i) => {
           const englishGroup = typeof g.group === 'string' ? g.group : g.group?.en
           const deployment = englishGroup === 'DevOps & Deployment' || englishGroup === 'Tools & Deployment'
+          const soft = isSoftSkills(g.group)
           const items = deployment
             ? [...new Set([...g.items.map(pick).map((name) => name === 'GitHub Actions' ? 'GitHub' : name), 'VS Code'])]
-            : g.items.map(pick)
+            : g.items.map((item) => pick(soft ? localizedSkill(item) : item))
           return (
-          <div key={i} className={`glass skill-card reveal${g.items.length > 8 ? ' skill-card-wide' : ''}${g.group?.en === 'Soft Skills' ? ' skill-card-soft' : ''}`} style={{ '--d': `${i * 80}ms` }}>
+          <div key={i} className={`glass skill-card reveal${g.items.length > 8 ? ' skill-card-wide' : ''}${soft ? ' skill-card-soft' : ''}`} style={{ '--d': `${i * 80}ms` }}>
             <h3>{deployment ? 'Tools & Deployment' : pick(g.group)}</h3>
             <ul className="chips skill-chips">
               {items.map((name, j) => {

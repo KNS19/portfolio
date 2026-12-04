@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { recordVisit } from '../visits.js'
+import { isSoftSkills, localizedSkill } from '../skills.js'
 
 // field kinds: tt = Thai + English text, str = one text, csv = comma list, lines = one bilingual entry per line
 const CARD = {
@@ -66,9 +67,14 @@ function Cards({ list, kind, onChange }) {
             <button disabled={i === list.length - 1} onClick={() => move(i, 1)} aria-label="Move down">↓</button>
             <button className="adm-danger" onClick={() => confirm('Delete this card?') && onChange(list.filter((_, j) => j !== i))}>Delete</button>
           </div>
-          {CARD[kind].map(([key, k, label, long]) => (
-            <Field key={key} kind={k} label={label} long={long} value={card[key]} onChange={(v) => onChange(list.map((c, j) => (j === i ? { ...c, [key]: v } : c)))} />
-          ))}
+          {CARD[kind].map(([key, k, label, long]) => {
+            const bilingual = kind === 'skills' && key === 'items'
+              && (isSoftSkills(card.group) || card.items?.some((item) => typeof item === 'object'))
+            return <Field key={key} kind={bilingual ? 'lines' : k}
+              label={bilingual ? 'Items (one per line, in matching order)' : label}
+              long={long} value={bilingual ? (card.items || []).map(localizedSkill) : card[key]}
+              onChange={(v) => onChange(list.map((c, j) => (j === i ? { ...c, [key]: v } : c)))} />
+          })}
         </div>
       ))}
       <button className="btn-secondary" onClick={() => onChange([...list, structuredClone(NEW[kind])])}>+ Add</button>
