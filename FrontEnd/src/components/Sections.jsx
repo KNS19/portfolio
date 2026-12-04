@@ -75,6 +75,7 @@ const SKILL_LOGOS = new Map([
   ['Git', 'git'], ['GitHub', 'github'], ['Cloudflare', 'cloudflare'],
   ['Railway', 'railway'], ['Vercel', 'vercel'], ['VS Code', 'vscode'],
 ])
+const DARK_SKILL_LOGOS = new Set(['github', 'vercel', 'flask'])
 
 function SkillLogo({ logo, name }) {
   const [open, setOpen] = useState(false)
@@ -82,7 +83,8 @@ function SkillLogo({ logo, name }) {
     <li className="skill-with-logo">
       <button type="button" aria-label={name} onClick={() => setOpen((visible) => !visible)}
         onBlur={() => setOpen(false)} onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false) }}>
-        <img src={`/skills/${logo}.svg`} alt="" width="30" height="30" loading="lazy" />
+        <img className={DARK_SKILL_LOGOS.has(logo) ? 'skill-logo-inverted' : undefined}
+          src={`/skills/${logo}.svg`} alt="" width="30" height="30" loading="lazy" />
         <span aria-hidden="true" className={open ? 'skill-tip is-open' : 'skill-tip'}>{name}</span>
       </button>
     </li>

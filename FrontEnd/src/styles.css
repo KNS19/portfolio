@@ -180,9 +180,16 @@ h3 { margin: 0 0 0.4rem; font-size: 1.15rem; letter-spacing: -0.01em; }
 .skill-card .skill-chips .skill-with-logo { padding: 0; background: transparent; border: 0; }
 .skill-with-logo button {
   position: relative; display: grid; place-items: center; width: 48px; height: 48px;
-  border: 1px solid var(--border); border-radius: 10px; background: #f4f5fb; cursor: pointer;
+  border: 1px solid #ffffff20; border-radius: 12px;
+  background: linear-gradient(145deg, #293144, #1a2031); cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 .skill-with-logo img { object-fit: contain; }
+.skill-with-logo .skill-logo-inverted { filter: invert(1); }
+.skill-with-logo button:focus-visible,
+.skill-with-logo button:has(.skill-tip.is-open) {
+  outline: 2px solid var(--accent-2); outline-offset: 2px;
+}
 .skill-tip {
   display: none; position: absolute; z-index: 2; inset-block-end: calc(100% + 6px);
   inset-inline-start: 0; padding: 0.32rem 0.55rem; border-radius: 5px;
@@ -190,6 +197,7 @@ h3 { margin: 0 0 0.4rem; font-size: 1.15rem; letter-spacing: -0.01em; }
 }
 .skill-tip.is-open, .skill-with-logo button:focus-visible .skill-tip { display: block; }
 @media (hover: hover) {
+  .skill-with-logo button:hover { background: #343e56; border-color: #76dce67a; }
   .skill-with-logo button:hover .skill-tip { display: block; }
 }
 .skill-card-soft .skill-chips { margin: 0; }
