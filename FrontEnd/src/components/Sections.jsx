@@ -69,12 +69,25 @@ export function About({ profile }) {
 }
 
 const SKILL_LOGOS = new Map([
-  ['Python', 'python'], ['JavaScript', 'javascript'], ['PyTorch', 'pytorch'],
-  ['TensorFlow/Keras', 'tensorflow'], ['Scikit-learn', 'scikitlearn'],
-  ['NumPy', 'numpy'], ['Pandas', 'pandas'], ['FastAPI', 'fastapi'],
+  ['Python', 'python'], ['SQL', 'azuresqldatabase'], ['JavaScript', 'javascript'],
+  ['FastAPI', 'fastapi'], ['Flask', 'flask'], ['REST APIs', 'swagger'],
   ['PostgreSQL', 'postgresql'], ['Supabase', 'supabase'], ['Docker', 'docker'],
-  ['Git', 'git'], ['GitHub Actions', 'githubactions'], ['Cloudflare', 'cloudflare'],
+  ['Git', 'git'], ['GitHub', 'github'], ['Cloudflare', 'cloudflare'],
+  ['Railway', 'railway'], ['Vercel', 'vercel'], ['VS Code', 'vscode'],
 ])
+
+function SkillLogo({ logo, name }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <li className="skill-with-logo">
+      <button type="button" aria-label={name} onClick={() => setOpen((visible) => !visible)}
+        onBlur={() => setOpen(false)} onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false) }}>
+        <img src={`/skills/${logo}.svg`} alt="" width="30" height="30" loading="lazy" />
+        <span aria-hidden="true" className={open ? 'skill-tip is-open' : 'skill-tip'}>{name}</span>
+      </button>
+    </li>
+  )
+}
 
 export function Skills({ profile }) {
   const { t, pick } = useLang()
@@ -82,22 +95,24 @@ export function Skills({ profile }) {
     <section id="skills" className="section">
       <SectionHead index={2} title={t('skills.title')} />
       <div className="skills-grid">
-        {(profile.skills || []).map((g, i) => (
+        {(profile.skills || []).map((g, i) => {
+          const englishGroup = typeof g.group === 'string' ? g.group : g.group?.en
+          const deployment = englishGroup === 'DevOps & Deployment' || englishGroup === 'Tools & Deployment'
+          const items = deployment
+            ? [...new Set([...g.items.map(pick).map((name) => name === 'GitHub Actions' ? 'GitHub' : name), 'VS Code'])]
+            : g.items.map(pick)
+          return (
           <div key={i} className={`glass skill-card reveal${g.items.length > 8 ? ' skill-card-wide' : ''}${g.group?.en === 'Soft Skills' ? ' skill-card-soft' : ''}`} style={{ '--d': `${i * 80}ms` }}>
-            <h3>{pick(g.group)}</h3>
+            <h3>{deployment ? 'Tools & Deployment' : pick(g.group)}</h3>
             <ul className="chips skill-chips">
-              {g.items.map((s, j) => {
-                const logo = SKILL_LOGOS.get(typeof s === 'string' ? s : s.en)
-                return (
-                  <li key={j} className={logo ? 'skill-with-logo' : undefined}>
-                    {logo && <img src={`/skills/${logo}.svg`} alt="" width="25" height="25" loading="lazy" />}
-                    {pick(s)}
-                  </li>
-                )
+              {items.map((name, j) => {
+                const logo = SKILL_LOGOS.get(name)
+                return logo ? <SkillLogo key={j} logo={logo} name={name} /> : <li key={j}>{name}</li>
               })}
             </ul>
           </div>
-        ))}
+          )
+        })}
       </div>
     </section>
   )
