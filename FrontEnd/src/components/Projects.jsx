@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useId, useRef } from 'react'
 import { useFetchJson, useMedia } from '../hooks.js'
 import { useLang } from '../i18n.jsx'
 import { contactLinks, SectionHead, Svg } from './Sections.jsx'
@@ -24,32 +24,54 @@ const DETAIL_KEYS = ['problem', 'pipeline', 'results', 'role', 'challenges']
 
 function Details({ p }) {
   const { t, pick } = useLang()
-  const [open, setOpen] = useState(false)
+  const ref = useRef()
   const id = useId()
   const filled = (v) => (Array.isArray(v) ? v.length > 0 : !!pick(v))
   if (!DETAIL_KEYS.some((k) => filled(p[k]))) return null
-  const list = (k) => filled(p[k]) && (
-    <div className="detail-block"><h4>{t(`projects.${k}`)}</h4><ul>{p[k].map((x, j) => <li key={j}>{pick(x)}</li>)}</ul></div>
-  )
-  const text = (k) => filled(p[k]) && <div className="detail-block"><h4>{t(`projects.${k}`)}</h4><p>{pick(p[k])}</p></div>
+  const close = () => ref.current?.close()
   return (
     <>
-      <button type="button" className="read-more" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
-        {open ? t('projects.less') : t('projects.more')}
+      <button type="button" className="read-more" aria-haspopup="dialog" aria-controls={id} onClick={() => ref.current?.showModal()}>
+        {t('projects.more')} →
       </button>
-      {open && (
-        <div id={id} className="project-details">
-          {text('problem')}
+      {/* clicking the dimmed backdrop (the dialog element itself) closes it */}
+      <dialog ref={ref} id={id} className="pd" aria-labelledby={`${id}-t`} onClick={(e) => e.target === ref.current && close()} onPointerMove={(e) => e.stopPropagation()}>
+        <div className="pd-inner">
+          <header className="pd-head">
+            <h3 id={`${id}-t`}>{pick(p.name)}</h3>
+            <button type="button" className="pd-close" onClick={close} aria-label={t('projects.less')}>×</button>
+          </header>
+          {filled(p.problem) && <p className="pd-lead">{pick(p.problem)}</p>}
           {filled(p.pipeline) && (
-            <div className="detail-block"><h4>{t('projects.pipeline')}</h4>
-              <ol className="pipeline">{p.pipeline.map((s, j) => <li key={j}>{pick(s)}</li>)}</ol>
-            </div>
+            <section className="pd-sec">
+              <h4>{t('projects.pipeline')}</h4>
+              <ol className="pd-steps">{p.pipeline.map((s, j) => <li key={j}><b>{j + 1}</b><span>{pick(s)}</span></li>)}</ol>
+            </section>
           )}
-          {list('results')}
-          {text('role')}
-          {list('challenges')}
+          <div className="pd-cols">
+            {filled(p.results) && (
+              <section className="pd-sec">
+                <h4>{t('projects.results')}</h4>
+                <ul className="pd-results">{p.results.map((x, j) => <li key={j}>{pick(x)}</li>)}</ul>
+              </section>
+            )}
+            <div>
+              {filled(p.role) && (
+                <section className="pd-sec">
+                  <h4>{t('projects.role')}</h4>
+                  <p className="pd-role">{pick(p.role)}</p>
+                </section>
+              )}
+              {filled(p.challenges) && (
+                <section className="pd-sec">
+                  <h4>{t('projects.challenges')}</h4>
+                  <ul className="pd-notes">{p.challenges.map((x, j) => <li key={j}>{pick(x)}</li>)}</ul>
+                </section>
+              )}
+            </div>
+          </div>
         </div>
-      )}
+      </dialog>
     </>
   )
 }

@@ -347,13 +347,32 @@ h3 { margin: 0 0 0.4rem; font-size: 1.15rem; letter-spacing: -0.01em; }
 .chat-attachment small { display: block; opacity: .8; }
 .chat-input textarea { min-width: 0; }
 
-/* project "read more" */
-.read-more { margin-top: 0.8rem; background: none; border: 0; padding: 0; color: var(--accent-2); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.project-details { margin-top: 0.9rem; display: grid; gap: 0.9rem; font-size: 0.92rem; }
-.detail-block h4 { margin: 0 0 0.35rem; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-2); }
-.detail-block p, .detail-block ul { margin: 0; color: var(--muted); }
-.detail-block ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; }
-.pipeline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; counter-reset: step; }
-.pipeline li { counter-increment: step; padding: 0.35rem 0.6rem; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(255,255,255,.04); font-size: 0.82rem; }
-.pipeline li::before { content: counter(step) ". "; color: var(--accent-2); font-weight: 700; }
-.pipeline li:not(:last-child)::after { content: " →"; color: var(--muted); }
+/* project "read more" popup */
+.read-more { margin-top: 0.9rem; align-self: flex-start; background: none; border: 0; padding: 0; color: var(--accent-2); font: inherit; font-weight: 600; cursor: pointer; }
+.read-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pd { width: min(920px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: #0e0e18; color: inherit; overflow: auto; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.pd::backdrop { background: rgba(5,5,12,.72); backdrop-filter: blur(6px); }
+.pd-inner { padding: clamp(1.2rem, 3vw, 2rem); display: grid; gap: 1.5rem; }
+.pd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.pd-head h3 { margin: 0; font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1.3; }
+.pd-close { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.pd-close:hover { background: rgba(255,255,255,.1); }
+.pd-lead { margin: 0; font-size: 1.05rem; line-height: 1.7; color: #e9e9f2; padding-left: 0.9rem; border-left: 3px solid var(--accent-1); }
+.pd-sec h4 { margin: 0 0 0.7rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-2); }
+.pd-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.6rem; position: relative; }
+.pd-steps li { position: relative; display: grid; gap: 0.5rem; align-content: start; padding: 0.85rem 0.8rem; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); font-size: 0.88rem; line-height: 1.45; }
+.pd-steps b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grad); color: #07070d; font-size: 0.85rem; }
+.pd-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -0.55rem; top: 1.05rem; z-index: 1; color: var(--accent-2); font-weight: 700; }
+.pd-cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem; }
+.pd-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.pd-results li { padding: 0.7rem 0.85rem; border-radius: 12px; background: rgba(34,211,238,.06); border: 1px solid rgba(34,211,238,.18); font-size: 0.92rem; line-height: 1.55; }
+.pd-role { margin: 0; padding: 0.8rem 0.9rem; border-radius: 12px; background: rgba(139,92,246,.09); border: 1px solid rgba(139,92,246,.25); line-height: 1.6; }
+.pd-sec + .pd-sec { margin-top: 1.3rem; }
+.pd-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+.pd-notes li { padding-left: 1rem; border-left: 2px solid rgba(255,255,255,.2); color: var(--muted); line-height: 1.65; font-size: 0.92rem; }
+@media (max-width: 720px) {
+  .pd-cols { grid-template-columns: 1fr; }
+  .pd-steps { grid-template-columns: 1fr; }
+  .pd-steps li { grid-template-columns: 28px 1fr; align-items: center; }
+  .pd-steps li:not(:last-child)::after { content: "↓"; right: auto; left: 1.55rem; top: auto; bottom: -0.75rem; }
+}
