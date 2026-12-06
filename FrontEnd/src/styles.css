@@ -346,3 +346,14 @@ h3 { margin: 0 0 0.4rem; font-size: 1.15rem; letter-spacing: -0.01em; }
 .chat-attachment span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .chat-attachment small { display: block; opacity: .8; }
 .chat-input textarea { min-width: 0; }
+
+/* project "read more" */
+.read-more { margin-top: 0.8rem; background: none; border: 0; padding: 0; color: var(--accent-2); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.project-details { margin-top: 0.9rem; display: grid; gap: 0.9rem; font-size: 0.92rem; }
+.detail-block h4 { margin: 0 0 0.35rem; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-2); }
+.detail-block p, .detail-block ul { margin: 0; color: var(--muted); }
+.detail-block ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.pipeline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; counter-reset: step; }
+.pipeline li { counter-increment: step; padding: 0.35rem 0.6rem; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(255,255,255,.04); font-size: 0.82rem; }
+.pipeline li::before { content: counter(step) ". "; color: var(--accent-2); font-weight: 700; }
+.pipeline li:not(:last-child)::after { content: " →"; color: var(--muted); }

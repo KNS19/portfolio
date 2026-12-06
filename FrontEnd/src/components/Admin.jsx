@@ -8,6 +8,8 @@ const CARD = {
   projects: [
     ['name', 'tt', 'Name'], ['description', 'tt', 'Description', true], ['tech', 'csv', 'Tech (comma separated)'],
     ['repo', 'repo', 'GitHub repo (name or URL, comma for several)'], ['link', 'str', 'Demo link'],
+    ['problem', 'tt', 'Problem it solves', true], ['pipeline', 'lines', 'Pipeline steps (one per line)'], ['results', 'lines', 'Data and results (one per line)'],
+    ['role', 'tt', 'My role'], ['challenges', 'lines', 'Challenges and fixes (one per line)'],
   ],
   experience: [['role', 'tt', 'Role'], ['company', 'tt', 'Company'], ['period', 'str', 'Period'], ['points', 'lines', 'Points (one per line)']],
   education: [['degree', 'tt', 'Degree'], ['school', 'tt', 'School'], ['period', 'str', 'Period']],

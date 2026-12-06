@@ -17,14 +17,14 @@
     "en": "Thailand"
   },
   "about": {
-    "th": "เรียนจบสาขาปัญญาประดิษฐ์ วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น (2023–2026)\nงานที่ทำส่วนใหญ่ได้เอาไปใช้จริงนอกห้องเรียน มีแชตบอตที่ตอบคำถามเรื่องเทศบาลศิลาจากเอกสารของเทศบาลเอง เว็บค้นร้านอาหารทั่วประเทศ และโปรเจกต์จบที่ตรวจจับการล้ม ซึ่งเอาไปติดตั้งกับกล้อง 4 ตัวที่บ้านพักคนชรา\nปี 2026 เป็น TA วิชา Workshop III ช่วยนักศึกษาราว 56 คนสร้างโมเดล AI แล้วเอาไปใส่ในแอปที่ใช้งานได้",
-    "en": "I studied Artificial Intelligence at the College of Computing, Khon Kaen University (2023–2026).\nMost of what I've built ended up being used outside class: a chatbot that answers questions about Sila Municipality from the municipality's own documents, a restaurant finder that covers all of Thailand, and my senior project, a fall-detection system that ran on four cameras at an elderly care home.\nIn 2026 I was a TA for Workshop III, helping about 56 students build AI models and put them into working apps."
+    "th": "บัณฑิตจบใหม่สาขาปัญญาประดิษฐ์ จากวิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น มีประสบการณ์ทำโครงการด้าน LLM/RAG และคอมพิวเตอร์วิทัศน์ ตั้งแต่พัฒนาโมเดลไปจนถึงนำระบบไปใช้จริง เช่น ระบบตรวจจับการล้มในบ้านพักคนชราและแชตบอตเทศบาลเมืองศิลา กำลังมองหาโอกาสเริ่มต้นทำงานด้านแมชชีนเลิร์นนิง",
+    "en": "Recent Artificial Intelligence graduate from the College of Computing, Khon Kaen University, with project experience in LLM/RAG and computer vision. Built and deployed a fall-detection system at an elderly care home and a municipal chatbot tested with real users. Looking for an entry-level machine learning engineering role."
   },
   "skills": [
     {
       "group": {
-        "th": "ภาษาโปรแกรม",
-        "en": "Programming Languages"
+        "en": "Programming Languages",
+        "th": "ภาษาโปรแกรม"
       },
       "items": [
         "Python",
@@ -34,10 +34,22 @@
     },
     {
       "group": {
-        "th": "จัดการและวิเคราะห์ข้อมูล",
-        "en": "Data Processing & Analysis"
+        "en": "AI & Data",
+        "th": "ปัญญาประดิษฐ์และข้อมูล"
       },
       "items": [
+        "Machine Learning",
+        "Deep Learning",
+        "Time-Series Modeling",
+        "PyTorch",
+        "TensorFlow/Keras",
+        "Scikit-learn",
+        "Computer Vision",
+        "Image Classification",
+        "LLMs",
+        "RAG",
+        "LangChain",
+        "Embedding Models",
         "NumPy",
         "Pandas",
         "Data Preprocessing",
@@ -46,63 +58,21 @@
     },
     {
       "group": {
-        "th": "Machine Learning",
-        "en": "Machine Learning"
-      },
-      "items": [
-        "Time-Series Modeling",
-        "Scikit-learn",
-        "Transfer Learning"
-      ]
-    },
-    {
-      "group": {
-        "th": "Deep Learning & Computer Vision",
-        "en": "Deep Learning & Computer Vision"
-      },
-      "items": [
-        "PyTorch",
-        "TensorFlow/Keras",
-        "Object Detection",
-        "Image Classification",
-        "Pose Estimation",
-        "OpenCV",
-        "OCR"
-      ]
-    },
-    {
-      "group": {
-        "th": "NLP & Generative AI",
-        "en": "NLP & Generative AI"
-      },
-      "items": [
-        "LLMs",
-        "RAG",
-        "LangChain",
-        "Hugging Face",
-        "Gemini API",
-        "Embedding Models",
-        "Thai NLP (PyThaiNLP)"
-      ]
-    },
-    {
-      "group": {
-        "th": "Backend & ฐานข้อมูล",
-        "en": "Backend & Databases"
+        "en": "APIs & Databases",
+        "th": "API และฐานข้อมูล"
       },
       "items": [
         "FastAPI",
         "Flask",
-        "RESTful APIs",
+        "REST APIs",
         "PostgreSQL",
-        "Supabase",
-        "pgvector"
+        "Supabase"
       ]
     },
     {
       "group": {
-        "th": "DevOps & Deploy",
-        "en": "DevOps & Deployment"
+        "en": "DevOps & Deployment",
+        "th": "DevOps และการนำระบบขึ้นใช้งาน"
       },
       "items": [
         "Docker",
@@ -110,8 +80,19 @@
         "GitHub Actions",
         "Vercel",
         "Railway",
-        "Cloudflare",
-        "LINE Messaging API / LIFF"
+        "Cloudflare"
+      ]
+    },
+    {
+      "group": {
+        "en": "Soft Skills",
+        "th": "ทักษะการทำงาน"
+      },
+      "items": [
+        "Teamwork",
+        "Thinking on My Feet",
+        "Curiosity",
+        "Continuous Self-Improvement"
       ]
     }
   ],
@@ -151,7 +132,7 @@
     {
       "name": {
         "th": "ระบบตรวจจับการล้มสำหรับบ้านพักคนชรา",
-        "en": "Fall detection for an elderly care home"
+        "en": "Fall Detection System (Capstone Project)"
       },
       "description": {
         "th": "ดูภาพจากกล้องวงจรปิด แล้วแจ้งเตือนเจ้าหน้าที่ทันทีเมื่อผู้สูงอายุล้ม ใช้ MediaPipe จับท่าทางร่างกาย และโมเดลอนุกรมเวลาตัดสินว่าล้มหรือไม่ เทรนจาก 7,178 วิดีโอ (Kaggle และ Le2i แบ่ง 70/15/15 ตามวิดีโอ) แม่นยำ 97% precision 98% recall 0.98 ทำคนเดียวทั้งโปรเจกต์ ติดตั้งเป็นโปรแกรมบนคอมพิวเตอร์ใช้กับกล้อง 4 ตัวที่บ้านพักคนชรา ทำงานที่ 14.5 FPS และแจ้งเตือนทางอีเมลและ LINE",
@@ -164,12 +145,74 @@
         "Desktop app"
       ],
       "repo": "",
-      "link": ""
+      "link": "",
+      "problem": {
+        "th": "ผู้สูงอายุที่ล้มมักถูกพบช้า เพราะเจ้าหน้าที่ดูกล้องทุกตัวตลอดเวลาไม่ได้",
+        "en": "Falls are often noticed late because staff cannot watch every camera all the time."
+      },
+      "pipeline": [
+        {
+          "th": "วิดีโอจากกล้อง CCTV",
+          "en": "CCTV video"
+        },
+        {
+          "th": "MediaPipe Pose หาจุดร่างกายทุกเฟรม",
+          "en": "MediaPipe Pose finds body keypoints in each frame"
+        },
+        {
+          "th": "คำนวณตำแหน่ง ความเร็ว มุม และการเคลื่อนไหว",
+          "en": "Features: position, velocity, angle and motion"
+        },
+        {
+          "th": "รวมหลายเฟรมเป็นหน้าต่างเวลา",
+          "en": "Frames grouped into sliding time windows"
+        },
+        {
+          "th": "LSTM ตัดสินว่าล้มหรือไม่",
+          "en": "LSTM decides whether it is a fall"
+        },
+        {
+          "th": "แจ้งเตือนทางอีเมลและ LINE",
+          "en": "Alert by email and LINE"
+        }
+      ],
+      "results": [
+        {
+          "th": "ข้อมูล 7,178 วิดีโอ (Kaggle 6,988 + Le2i 190) แบ่ง 70/15/15 ตามวิดีโอ คลิปเดียวกันไม่อยู่สองชุด",
+          "en": "7,178 videos (Kaggle 6,988 + Le2i 190), split 70/15/15 by video so no clip is in two sets"
+        },
+        {
+          "th": "แม่นยำ 97%, precision 98%, recall 0.98",
+          "en": "97% accuracy, 98% precision, 0.98 recall"
+        },
+        {
+          "th": "เทียบ GRU, LSTM, BiGRU และ BiLSTM โดยฝึกซ้ำหลายรอบ เลือกจากค่า average precision ของชุด validation และทดสอบข้ามชุดข้อมูลกับระดับเหตุการณ์เพิ่ม",
+          "en": "Compared GRU, LSTM, BiGRU and BiLSTM over repeated training runs, chose by validation average precision, and added cross-dataset and event-level tests"
+        },
+        {
+          "th": "ทำงานที่ 14.5 FPS กับกล้อง 4 ตัวที่บ้านพักคนชรา",
+          "en": "Runs at 14.5 FPS with 4 cameras at the care home"
+        }
+      ],
+      "role": {
+        "th": "ทำทั้งโปรเจกต์ ตั้งแต่เตรียมข้อมูล เทรนโมเดล จนถึงโปรแกรมบนคอมพิวเตอร์",
+        "en": "Built the whole project: data preparation, model training and the desktop app."
+      },
+      "challenges": [
+        {
+          "th": "24 ชั่วโมงแรกที่ติดตั้งมีแจ้งเตือนผิดราว 18 ครั้ง เพราะระบบติดตามได้ทีละคน พอมีคนที่สองเดินผ่าน จุดร่างกายก็กระโดด ขั้นต่อไปคือติดตามแต่ละคนแยกกัน",
+          "en": "About 18 false alarms in the first 24 hours on site: the system follows one person, and when a second person walked past the keypoints jumped. Next step is tracking each person separately."
+        },
+        {
+          "th": "ระหว่างพัฒนาเคยใช้ผลชุดทดสอบช่วยเลือกจุดร่างกายและคุณลักษณะ จึงเพิ่มการทดสอบข้ามชุดข้อมูลเพื่อดูผลที่ตรงไปตรงมากว่า",
+          "en": "Test results had guided some feature choices during development, so I added cross-dataset tests to get a more honest picture."
+        }
+      ]
     },
     {
       "name": {
         "th": "แชตบอตเทศบาลเมืองศิลา",
-        "en": "Sila Municipality chatbot"
+        "en": "Sila Municipality Chatbot (LLM / RAG)"
       },
       "description": {
         "th": "ตอบคำถามประชาชนเรื่องเทศบาลเมืองศิลา จากเอกสารของเทศบาลเอง เจ้าหน้าที่อัปโหลด PDF ระบบอ่านเนื้อหา (มี OCR) เก็บใน Supabase แล้วให้ Gemini ตอบจากส่วนที่เกี่ยวข้อง มีหน้าแอดมินดูสถิติการใช้งาน ใช้เอกสาร 100 ฉบับ ทดสอบกับผู้ใช้จริง 30–35 คน และวัดเวลาตอบได้ประมาณ 1.7 วินาทีต่อครั้ง",
@@ -186,16 +229,74 @@
         "https://github.com/KNS47/BackEnd_ChatBot",
         "ChatBotCola"
       ],
-      "link": "https://front-end-chat-bot-sigma.vercel.app"
+      "link": "https://front-end-chat-bot-sigma.vercel.app",
+      "problem": {
+        "th": "ให้ประชาชนถามเรื่องบริการของเทศบาลเป็นภาษาไทยได้เลย ไม่ต้องไล่อ่านเอกสาร PDF ยาวๆ",
+        "en": "Let residents ask about municipal services in plain Thai instead of reading long PDF documents."
+      },
+      "pipeline": [
+        {
+          "th": "เจ้าหน้าที่อัปโหลด PDF",
+          "en": "Staff upload PDFs"
+        },
+        {
+          "th": "ดึงข้อความ และใช้ OCR กับหน้าที่เป็นภาพสแกน",
+          "en": "Extract text, with OCR for scanned pages"
+        },
+        {
+          "th": "ตัดเป็นช่วงและทำ embedding",
+          "en": "Split into chunks and embed"
+        },
+        {
+          "th": "เก็บใน Supabase สำหรับค้นแบบเวกเตอร์",
+          "en": "Store in Supabase for vector search"
+        },
+        {
+          "th": "ค้นช่วงที่ใกล้กับคำถามที่สุด",
+          "en": "Find the passages closest to the question"
+        },
+        {
+          "th": "Gemini ตอบจากช่วงที่ค้นเจอ",
+          "en": "Gemini answers from those passages"
+        }
+      ],
+      "results": [
+        {
+          "th": "ใช้เอกสารของเทศบาล 100 ฉบับ",
+          "en": "Built on 100 municipal documents"
+        },
+        {
+          "th": "ทดสอบกับผู้ใช้จริง 30–35 คน",
+          "en": "Tested by 30–35 real users"
+        },
+        {
+          "th": "มีหน้าแอดมินดูสถิติ และจำกัดการล็อกอิน",
+          "en": "Admin page with usage stats and login limits"
+        }
+      ],
+      "role": {
+        "th": "ทำส่วน AI และระบบหลังบ้านทั้งหมด แล้วกลับมาปรับ UX/UI ทีหลัง",
+        "en": "Built the AI and the whole backend, then reworked the UX/UI later."
+      },
+      "challenges": [
+        {
+          "th": "บางครั้งบอตตอบว่าไม่พบข้อมูลทั้งที่คู่มือมี หรือหยิบหัวข้อผิดมาตอบ จึงทำชุดคำถาม 50 ข้อจาก PDF เพื่อวัดและปรับการค้นหา",
+          "en": "The bot sometimes said it found nothing when the manual had the answer, or picked the wrong section, so I built a 50-question test set from the PDFs to measure and fix retrieval."
+        },
+        {
+          "th": "ตรวจความปลอดภัยแล้วแก้การล็อกอินแอดมิน และกันข้อความที่ผู้ใช้พิมพ์ไม่ให้รันเป็นโค้ดในหน้าแอดมิน",
+          "en": "A security review led to safer admin login and escaping user text on the admin pages."
+        }
+      ]
     },
     {
       "name": {
         "th": "เว็บตรวจพันธุ์และคุณภาพเมล็ดข้าวเปลือก",
-        "en": "Rice seed screening web app"
+        "en": "Rice Seed Screening Web App (YOLOv8n, MobileNetV3)"
       },
       "description": {
-        "th": "หาเมล็ดข้าวแต่ละเมล็ดจากรูป แล้วบอกว่าเป็นพันธุ์ไหน (กข6 หรือหอมมะลิ 105) และเมล็ดดีหรือเสีย ใช้ YOLOv8n หาเมล็ด และ MobileNetV3 จำแนก แม่นยำ 93.6% เรื่องพันธุ์ และ 88.6% เรื่องสภาพเมล็ด (ทดสอบกับภาพ 140 ภาพจากรอบถ่ายแยก) ใช้งานผ่านเว็บได้ทั้งรูป วิดีโอ และกล้องสด รับผิดชอบโมเดล ระบบหลังบ้าน และเว็บในทีม 11 คน",
-        "en": "Finds each rice grain in a photo and tells its variety (RD6 or Hom Mali 105) and whether it is good or defective. YOLOv8n finds the grains and MobileNetV3 classifies them: 93.6% accuracy on variety and 88.6% on condition (140 held-out images from a separate photo session). Works as a web app with photo, video and live camera input. Built the models, backend and web app in a team of 11."
+        "th": "หาเมล็ดข้าวแต่ละเมล็ดจากรูป แล้วบอกว่าเป็นพันธุ์ไหน (กข6 หรือหอมมะลิ 105) และเมล็ดดีหรือเสีย ใช้ YOLOv8n หาเมล็ด และ MobileNetV3 จำแนก แม่นยำ 93.6% เรื่องพันธุ์ และ 88.6% เรื่องสภาพเมล็ด (ทดสอบกับภาพ 140 ภาพจากรอบถ่ายแยก) ใช้งานผ่านเว็บได้ทั้งรูป วิดีโอ และกล้องสด รับผิดชอบโมเดล ระบบหลังบ้าน และเว็บในทีม 11 คน ฝึกโมเดลจากภาพ 1,024 ภาพ",
+        "en": "Finds each rice grain in a photo and tells its variety (RD6 or Hom Mali 105) and whether it is good or defective. YOLOv8n finds the grains and MobileNetV3 classifies them: 93.6% accuracy on variety and 88.6% on condition (140 held-out images from a separate photo session). Works as a web app with photo, video and live camera input. Built the models, backend and web app in a team of 11. The models were trained on 1,024 images."
       },
       "tech": [
         "YOLOv8n",
@@ -204,12 +305,70 @@
         "Vercel"
       ],
       "repo": "rice-seed-screening",
-      "link": "https://rice-screening.vercel.app"
+      "link": "https://rice-screening.vercel.app",
+      "problem": {
+        "th": "การคัดพันธุ์และคุณภาพเมล็ดข้าวด้วยตาใช้เวลานานและผลไม่สม่ำเสมอ",
+        "en": "Sorting paddy seed by variety and quality by eye is slow and inconsistent."
+      },
+      "pipeline": [
+        {
+          "th": "รูป เฟรมวิดีโอ หรือกล้องสด",
+          "en": "Photo, video frame or live camera"
+        },
+        {
+          "th": "ปรับแสงของพื้นหลัง",
+          "en": "Correct the background lighting"
+        },
+        {
+          "th": "YOLOv8n หาเมล็ดแต่ละเมล็ด",
+          "en": "YOLOv8n finds each grain"
+        },
+        {
+          "th": "MobileNetV3 แปลงแต่ละเมล็ดเป็นคุณลักษณะ",
+          "en": "MobileNetV3 turns each grain into features"
+        },
+        {
+          "th": "ตัวจำแนกบอกพันธุ์และสภาพเมล็ด",
+          "en": "Classifiers decide variety and condition"
+        },
+        {
+          "th": "ต่ำกว่า 70% แสดงว่า \"ไม่แน่ใจ\"",
+          "en": "Below 70% confidence it shows \"uncertain\""
+        }
+      ],
+      "results": [
+        {
+          "th": "ภาพ 1,024 ภาพ ทดสอบกับ 140 ภาพจากชุดถ่ายที่แยกออกมา",
+          "en": "1,024 images; 140 held-out test images from a separate photo session"
+        },
+        {
+          "th": "แม่นยำ 93.6% เรื่องพันธุ์ และ 88.6% เรื่องสภาพเมล็ด",
+          "en": "93.6% accuracy on variety, 88.6% on condition"
+        },
+        {
+          "th": "เทียบ ResNet50, MobileNetV3 และ Random Forest",
+          "en": "Compared ResNet50, MobileNetV3 and Random Forest"
+        }
+      ],
+      "role": {
+        "th": "งานทีม 11 คน ผมทำโมเดล ระบบหลังบ้าน และเว็บ แล้วออกแบบหน้าเว็บใหม่ภายหลัง",
+        "en": "Team of 11. I built the models, the backend and the web app, and later redesigned the UI."
+      },
+      "challenges": [
+        {
+          "th": "ResNet50 ชนะบนชุด validation แต่ MobileNetV3 ดีกว่าบนชุดทดสอบและเร็วกว่าเกือบเท่าตัว เว็บจึงใช้ MobileNetV3 และยังต้องใช้ภาพล็อตใหม่ยืนยันผลอีกครั้ง",
+          "en": "ResNet50 won on validation, but MobileNetV3 did better on test and was about twice as fast, so the web app uses it; a new photo batch is still needed to confirm it."
+        },
+        {
+          "th": "ภาพหลายเมล็ดต้องใช้ตัวตรวจจับอีกตัวที่ฝึกจากภาพผสม",
+          "en": "Photos with many grains needed a second detector trained on composite images."
+        }
+      ]
     },
     {
       "name": {
         "th": "Sun Ha Eat: แชตบอต LINE และแผนที่ร้านอาหารรอบ มข.",
-        "en": "Sun Ha Eat: LINE chatbot and KKU food map"
+        "en": "Sun Ha Eat: LINE Chatbot & KKU Food Map (RAG)"
       },
       "description": {
         "th": "แชตบอต LINE แนะนำร้านอาหารรอบ มข. จากข้อมูล 107 ร้าน พิมพ์ถามเป็นภาษาไทย ได้การ์ดร้านพร้อมปุ่มนำทาง และเปิดแผนที่ที่ไฮไลต์ร้านที่แนะนำได้ ใช้ RAG กับ Gemini และ Postgres/pgvector สร้างด้วย FastAPI บน Railway",
@@ -223,7 +382,65 @@
         "Railway"
       ],
       "repo": "sunhaeat-line-bot",
-      "link": "https://line.me/R/ti/p/@182muaey"
+      "link": "https://line.me/R/ti/p/@182muaey",
+      "problem": {
+        "th": "นักศึกษารอบ มข. อยากได้คำแนะนำร้านอาหารเป็นภาษาไทยใน LINE ที่ใช้อยู่ทุกวัน",
+        "en": "Students around KKU want quick food suggestions in Thai inside LINE, which they already use."
+      },
+      "pipeline": [
+        {
+          "th": "ถามเป็นภาษาไทยใน LINE",
+          "en": "Question in Thai on LINE"
+        },
+        {
+          "th": "แปลงคำถามเป็น embedding",
+          "en": "Embed the question"
+        },
+        {
+          "th": "ค้นร้านใน pgvector จาก 107 ร้าน",
+          "en": "pgvector search over 107 shops"
+        },
+        {
+          "th": "Gemini เลือกและอธิบายร้าน",
+          "en": "Gemini picks and explains shops"
+        },
+        {
+          "th": "ตอบเป็นการ์ดร้านพร้อมปุ่มนำทาง",
+          "en": "Reply with shop cards and a navigate button"
+        },
+        {
+          "th": "แผนที่ LIFF ไฮไลต์ร้านที่แนะนำ",
+          "en": "LIFF map highlights the shops"
+        }
+      ],
+      "results": [
+        {
+          "th": "ร้านในฐานข้อมูล 107 ร้าน",
+          "en": "107 shops in the database"
+        },
+        {
+          "th": "จำบทสนทนาล่าสุดของแต่ละผู้ใช้ LINE",
+          "en": "Remembers each LINE user's recent conversation"
+        },
+        {
+          "th": "รันบน Railway กับ Postgres/pgvector",
+          "en": "Runs on Railway with Postgres/pgvector"
+        }
+      ],
+      "role": {
+        "th": "ทำคนเดียวทั้งหมด ทั้งข้อมูล RAG บอต LINE และแผนที่ LIFF",
+        "en": "Built alone: data, RAG, the LINE bot and the LIFF map."
+      },
+      "challenges": [
+        {
+          "th": "ตอบสั้น ไม่ทักทายซ้ำทุกครั้ง และส่งการ์ดร้านแทนข้อความยาว",
+          "en": "Kept replies short and sent shop cards instead of long text."
+        },
+        {
+          "th": "เมื่อโควตา Gemini หมด ระบบสลับไปใช้คีย์และโมเดลอื่นเอง",
+          "en": "When Gemini quota runs out it rotates to other keys and models."
+        }
+      ]
     },
     {
       "name": "FoodAroundTH",

@@ -60,3 +60,10 @@ def test_empty_fields_are_dropped():
     prof = {"projects": [{"name": {"en": "Fall detection"}, "link": "", "repo": []}]}
     [c] = chunks(prof, "en")
     assert "link" not in c["text"] and "repo" not in c["text"]
+
+
+def test_project_details_reach_chat_search():
+    from app.profile import load_profile
+    from app.retrieval import chunks
+    text = " ".join(c["text"] for c in chunks(load_profile(), "en") if c["section"] == "projects")
+    assert "MediaPipe Pose finds body keypoints" in text and "Challenges" not in text

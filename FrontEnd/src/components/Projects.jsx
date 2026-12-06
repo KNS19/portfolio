@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useId, useRef, useState } from 'react'
 import { useFetchJson, useMedia } from '../hooks.js'
 import { useLang } from '../i18n.jsx'
 import { contactLinks, SectionHead, Svg } from './Sections.jsx'
@@ -18,6 +18,40 @@ export function mergeProjects(featured = [], repos = [], showcase) {
     .filter((r) => !taken.has(r.name.toLowerCase()) && (!allowed || allowed.has(r.name.toLowerCase())))
     .map((r) => ({ name: r.name, description: r.description, tech: [r.language, ...(r.topics || [])].filter(Boolean), stars: r.stars, code: r.url }))
   return [...featured.map((p) => ({ ...p, code: repoList(p)[0] || '', link: str(p.link) })), ...fromGithub].slice(0, MAX)
+}
+
+const DETAIL_KEYS = ['problem', 'pipeline', 'results', 'role', 'challenges']
+
+function Details({ p }) {
+  const { t, pick } = useLang()
+  const [open, setOpen] = useState(false)
+  const id = useId()
+  const filled = (v) => (Array.isArray(v) ? v.length > 0 : !!pick(v))
+  if (!DETAIL_KEYS.some((k) => filled(p[k]))) return null
+  const list = (k) => filled(p[k]) && (
+    <div className="detail-block"><h4>{t(`projects.${k}`)}</h4><ul>{p[k].map((x, j) => <li key={j}>{pick(x)}</li>)}</ul></div>
+  )
+  const text = (k) => filled(p[k]) && <div className="detail-block"><h4>{t(`projects.${k}`)}</h4><p>{pick(p[k])}</p></div>
+  return (
+    <>
+      <button type="button" className="read-more" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+        {open ? t('projects.less') : t('projects.more')}
+      </button>
+      {open && (
+        <div id={id} className="project-details">
+          {text('problem')}
+          {filled(p.pipeline) && (
+            <div className="detail-block"><h4>{t('projects.pipeline')}</h4>
+              <ol className="pipeline">{p.pipeline.map((s, j) => <li key={j}>{pick(s)}</li>)}</ol>
+            </div>
+          )}
+          {list('results')}
+          {text('role')}
+          {list('challenges')}
+        </div>
+      )}
+    </>
+  )
 }
 
 function TiltCard({ children }) {
@@ -66,6 +100,7 @@ export default function Projects({ profile }) {
                 <h3>{pick(p.name)}</h3>
                 <p className="muted">{pick(p.description)}</p>
                 <ul className="chips small">{(p.tech || []).slice(0, 5).map((x, j) => <li key={j}>{pick(x)}</li>)}</ul>
+                <Details p={p} />
                 <div className="project-links">
                   {code && <a href={code} target="_blank" rel="noopener noreferrer"><Svg name="github" />{t('projects.code')}</a>}
                   {p.link && <a href={p.link} target="_blank" rel="noopener noreferrer">↗ {t('projects.live')}</a>}
