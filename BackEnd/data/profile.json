@@ -71,13 +71,14 @@
     },
     {
       "group": {
-        "en": "DevOps & Deployment",
-        "th": "DevOps และการนำระบบขึ้นใช้งาน"
+        "th": "เครื่องมือและการ Deploy",
+        "en": "Tools & Deployment"
       },
       "items": [
+        "VS Code",
         "Docker",
         "Git",
-        "GitHub Actions",
+        "GitHub",
         "Vercel",
         "Railway",
         "Cloudflare"
